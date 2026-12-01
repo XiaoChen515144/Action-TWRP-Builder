@@ -1,0 +1,4131 @@
+{
+  "date": "2026-12-01",
+  "scope": "当前原厂基线设备树的模块、驱动、固件与 AERA 接线；不评估 oki 变体或自定义内核兼容性",
+  "tree": "/home/xiaochen/OnePlus Ace 5 设备树",
+  "stock_firmware": "PKG110_16.0.10.500(CN01)",
+  "recovery_target": "AERA Android 16",
+  "compiled": false,
+  "phone_accessed": false,
+  "ready_to_flash": false,
+  "custom_kernel_compared": false,
+  "module_checks": {
+    "kernel_module_count": 487,
+    "module_name_collisions": 0,
+    "vermagic_counts": {
+      "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64": 484,
+      "6.1.141-android14-11-o-g41d58e50fc53 SMP preempt mod_unload modversions aarch64": 2,
+      "6.1.141-android14-11-g5de16d278e6c SMP preempt mod_unload modversions aarch64": 1
+    },
+    "hard_dependencies_missing": {},
+    "configured_requests": 458,
+    "unique_configured_requests": 457,
+    "duplicate_requests": {
+      "smcinvoke_dlkm.ko": 2
+    },
+    "configured_files_missing": [],
+    "directly_or_recursively_requested_count": 459,
+    "all_packaged_cross_module_crc_comparisons": 2515,
+    "all_packaged_cross_module_crc_mismatches": []
+  },
+  "stock_recovery_list_coverage": {
+    "entries": 457,
+    "unique_entries": 456,
+    "missing_files": []
+  },
+  "stock_softdeps_without_packaged_provider": {
+    "aw_haptic": [
+      "oplus_haptic"
+    ],
+    "mtk_disp_notify": [
+      "oplus_bsp_uff_fp_driver"
+    ],
+    "phy-msm-snps-hs": [
+      "dwc3_msm"
+    ],
+    "qcom_tlmm_vm_irqchip": [
+      "pinctrl_pineapple",
+      "pinctrl_volcano",
+      "pinctrl_cliffs"
+    ]
+  },
+  "stock_verification_runs": {
+    "unit_tests_with_required_tmpdir": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_interpreter_no_terminator (test_parsers.Parsers.test_interpreter_no_terminator) ... ok\ntest_interpreter_nonzero_suffix (test_parsers.Parsers.test_interpreter_nonzero_suffix) ... ok\ntest_interpreter_relative (test_parsers.Parsers.test_interpreter_relative) ... ok\ntest_interpreter_zero_padding (test_parsers.Parsers.test_interpreter_zero_padding) ... ok\ntest_lz4_reject_truncated_length (test_parsers.Parsers.test_lz4_reject_truncated_length) ... ok\ntest_newc_payload (test_parsers.Parsers.test_newc_payload) ... ok\ntest_newc_reject_absolute (test_parsers.Parsers.test_newc_reject_absolute) ... ok\ntest_newc_reject_parent (test_parsers.Parsers.test_newc_reject_parent) ... ok\ntest_newc_reject_truncation (test_parsers.Parsers.test_newc_reject_truncation) ... ok\ntest_segment_outside_file (test_parsers.Parsers.test_segment_outside_file) ... ok\ntest_aera_has_graphics_and_native_crypto (test_profiles.Profiles.test_aera_has_graphics_and_native_crypto) ... ok\ntest_orangefox_has_no_aera_runtime (test_profiles.Profiles.test_orangefox_has_no_aera_runtime) ... ok\ntest_vendor_properties_do_not_override_generated_sdk (test_profiles.Profiles.test_vendor_properties_do_not_override_generated_sdk) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.240s\n\nOK\n"
+    },
+    "strict_stock_module_verification": {
+      "returncode": 0,
+      "stdout": "{\n  \"action\": \"verified\",\n  \"source_sha256\": \"123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19\",\n  \"kernel_modules\": 487,\n  \"metadata_files\": 6,\n  \"module_directory_regular_files\": 493,\n  \"recovery_requests\": 458,\n  \"unique_recovery_requests\": 457,\n  \"generated_config_and_provenance\": 3,\n  \"archived_stock_metadata_files\": 8,\n  \"symlinks\": 1,\n  \"missing_before_run\": 0,\n  \"reference_inventory_cross_checked\": false,\n  \"modules_dep_missing_paths\": [],\n  \"absent_elf_dependencies_in_original_stock_pool\": {\n    \"libarc4\": [\n      \"mac80211.ko\"\n    ],\n    \"rfkill\": [\n      \"cfg80211.ko\"\n    ]\n  },\n  \"audited_transitions_before_run\": 0,\n  \"overlay_transformations\": {\n    \"audit_file\": \"provenance/extra-modules.json\",\n    \"audit_sha256\": \"9dffb55b8785fb34bf98918ac0ae796fd33711d91071b2c607d737d843b45ed0\",\n    \"stock_metadata_backup_directory\": \"provenance/stock-modules\",\n    \"original_484_modules_remain_exact\": true,\n    \"extra_modules\": [\n      \"libarc4.ko\",\n      \"msm_kgsl.ko\",\n      \"rfkill.ko\"\n    ],\n    \"changed_installed_metadata\": [\n      \"modules.dep\"\n    ],\n    \"installed_elf_hard_dependencies_missing\": {},\n    \"installed_depmod_paths_missing\": [],\n    \"cross_module_crc_comparisons\": 82,\n    \"cross_module_crc_mismatches\": [],\n    \"validation_policy\": \"Recompute transform from pinned images; --verify requires exact final bytes and every stock backup.\"\n  },\n  \"abi_compatibility\": \"unverified\"\n}\n",
+      "stderr": ""
+    }
+  },
+  "stock_members": {
+    "scope": "Read-only EROFS member reread using a hash-verified host reader; no extraction or target execution",
+    "host_reader_sha256": "0126df0b151edaf7729b1f81cc68c015008a196960f788557383fc49096b09ae",
+    "images": [
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/boot.img",
+        "bytes": 201326592,
+        "sha256": "2bdafd021b94da3f27da14ee4a2815493222ebffd6b92cee913fdc07c2094a7d",
+        "expected_sha256": "2bdafd021b94da3f27da14ee4a2815493222ebffd6b92cee913fdc07c2094a7d",
+        "expected_bytes": 201326592,
+        "matches": true
+      },
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/init_boot.img",
+        "bytes": 8388608,
+        "sha256": "6858e235f7f4160c2f9d17c0a939c6c68bfce2f9b9a39a9b9ba91229bc4edf88",
+        "expected_sha256": "6858e235f7f4160c2f9d17c0a939c6c68bfce2f9b9a39a9b9ba91229bc4edf88",
+        "expected_bytes": 8388608,
+        "matches": true
+      },
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/recovery.img",
+        "bytes": 104857600,
+        "sha256": "773618278b2fc6f8d89465e2b3d80c008c377d94904717a1d469a9c336b8b0ee",
+        "expected_sha256": "773618278b2fc6f8d89465e2b3d80c008c377d94904717a1d469a9c336b8b0ee",
+        "expected_bytes": 104857600,
+        "matches": true
+      },
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/vendor_boot.img",
+        "bytes": 201326592,
+        "sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+        "expected_sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+        "expected_bytes": 201326592,
+        "matches": true
+      },
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/dtbo.img",
+        "bytes": 25165824,
+        "sha256": "3f97f05dc74a0a0bdbe7f85cb48fa37d0a78e214fdea75b731ee36eede138410",
+        "expected_sha256": "3f97f05dc74a0a0bdbe7f85cb48fa37d0a78e214fdea75b731ee36eede138410",
+        "expected_bytes": 25165824,
+        "matches": true
+      },
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/fs-images/system.img",
+        "bytes": 1000873984,
+        "sha256": "78ee5baeae1b41ac20f4d30f2f40a63b919004d19094528a708b9e4c8c33a709",
+        "expected_sha256": "78ee5baeae1b41ac20f4d30f2f40a63b919004d19094528a708b9e4c8c33a709",
+        "expected_bytes": 1000873984,
+        "matches": true
+      },
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/fs-images/vendor.img",
+        "bytes": 829120512,
+        "sha256": "2e6c8187603eb07cdc4eb20d4acc2688c5536b8afb6b1ed15af8cb2fc1c28551",
+        "expected_sha256": "2e6c8187603eb07cdc4eb20d4acc2688c5536b8afb6b1ed15af8cb2fc1c28551",
+        "expected_bytes": 829120512,
+        "matches": true
+      },
+      {
+        "path": "/home/xiaochen/ace5-payload-analysis-20261122/fs-images/odm.img",
+        "bytes": 1899823104,
+        "sha256": "daefc9a2c4217d525efb485d0614b368352ed926eba1736f7d6d19b5dfd32a6d",
+        "expected_sha256": "daefc9a2c4217d525efb485d0614b368352ed926eba1736f7d6d19b5dfd32a6d",
+        "expected_bytes": 1899823104,
+        "matches": true
+      }
+    ],
+    "source_member_count": 255,
+    "mismatches": [],
+    "files": [
+      {
+        "source_member": "vendor/bin/hw/vendor.qti.hardware.display.allocator-service",
+        "destination": "profiles/aera/recovery/root/vendor/bin/hw/vendor.qti.hardware.display.allocator-service",
+        "sha256": "944260249bea539d9ecb13cc35494400c693bc66bd9c3ae1bfb17a9dd7fa15cb",
+        "matches": true,
+        "bytes": 37664
+      },
+      {
+        "source_member": "vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml",
+        "destination": "profiles/aera/recovery/root/vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml",
+        "sha256": "d136319b57589cf93e848219bb0ed677fe5b9efc5e706c6879fb13c9b7019fb8",
+        "matches": true,
+        "bytes": 2164
+      },
+      {
+        "source_member": "vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml",
+        "destination": "profiles/aera/recovery/root/vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml",
+        "sha256": "a7fd63793cd82dc318f61efe89cf901ff6a83f39896f1881de08911c1ed0e9f6",
+        "matches": true,
+        "bytes": 2014
+      },
+      {
+        "source_member": "vendor/firmware/gen70900_aqe.fw",
+        "destination": "profiles/aera/recovery/root/vendor/firmware/gen70900_aqe.fw",
+        "sha256": "25237c161d727b8ea92b4beb837a31651b44ea78bfc34d95672af8f346a45825",
+        "matches": true,
+        "bytes": 33176
+      },
+      {
+        "source_member": "vendor/firmware/gen70900_sqe.fw",
+        "destination": "profiles/aera/recovery/root/vendor/firmware/gen70900_sqe.fw",
+        "sha256": "f756bafe5f69a87161c7c53385386374a791861a574c244e845baba677993842",
+        "matches": true,
+        "bytes": 85364
+      },
+      {
+        "source_member": "vendor/firmware/gen70900_zap.mbn",
+        "destination": "profiles/aera/recovery/root/vendor/firmware/gen70900_zap.mbn",
+        "sha256": "047842bf88a79748b134e6351ca3b860a00ea045d9192d28fe1c1bcc4c982850",
+        "matches": true,
+        "bytes": 12088
+      },
+      {
+        "source_member": "vendor/firmware/gen71100_gmu.bin",
+        "destination": "profiles/aera/recovery/root/vendor/firmware/gen71100_gmu.bin",
+        "sha256": "435c7bac9a328b8a100df930b84b65b4d579e42be44785d0e60e3729291bb864",
+        "matches": true,
+        "bytes": 80680
+      },
+      {
+        "source_member": "vendor/firmware/gen71100_sqe.fw",
+        "destination": "profiles/aera/recovery/root/vendor/firmware/gen71100_sqe.fw",
+        "sha256": "eee95622aa1e487e96de55469a65c5642ce9b8c724f9da768c79fe54df760eff",
+        "matches": true,
+        "bytes": 67348
+      },
+      {
+        "source_member": "vendor/firmware/gen71100_zap.mbn",
+        "destination": "profiles/aera/recovery/root/vendor/firmware/gen71100_zap.mbn",
+        "sha256": "7674dfd2fe4790bac201c254b9fb062a19675d308d16c912b4a2e7fbb6af8424",
+        "matches": true,
+        "bytes": 12088
+      },
+      {
+        "source_member": "vendor/firmware/gmu_gen70900.bin",
+        "destination": "profiles/aera/recovery/root/vendor/firmware/gmu_gen70900.bin",
+        "sha256": "9685f62c42543befcaee68d25355e16bf55cdb0d573bddcc9f6633f59eec3f72",
+        "matches": true,
+        "bytes": 78588
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.common-V2-ndk.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.common-V2-ndk.so",
+        "sha256": "60322a840240242591d86ff03e9f41c781f80b086116c004fca49207a3919af6",
+        "matches": true,
+        "bytes": 23200
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.graphics.allocator-V1-ndk.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.allocator-V1-ndk.so",
+        "sha256": "78bbc80798a36e2b4a4508cdb7840e51fbdb16918387e15ff87af0c889300ae6",
+        "matches": true,
+        "bytes": 50664
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.allocator-V2-ndk.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.allocator-V2-ndk.so",
+        "sha256": "f22cbeba52e9c2507d1d4cb66124a3ac8accd846944413623b68814213fdb78d",
+        "matches": true,
+        "bytes": 61568
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.allocator@2.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.allocator@2.0.so",
+        "sha256": "008bc760f18493e40a1c1100973779af906c61ee5208d3ef01d1e22878d9cbe0",
+        "matches": true,
+        "bytes": 103304
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.allocator@3.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.allocator@3.0.so",
+        "sha256": "05bbb0448e6dd487a6e2d557689587ba247b2f6bdcb377d50f6d536008701b7d",
+        "matches": true,
+        "bytes": 103304
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.allocator@4.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.allocator@4.0.so",
+        "sha256": "ab080cb4ae341004debaa55cdca4e52b9ebb2477019bb5234e1b09370392047f",
+        "matches": true,
+        "bytes": 94960
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.common-V6-ndk.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.common-V6-ndk.so",
+        "sha256": "e255a62fb690d7101d3e191ede12940e98fdb1f078c671c240e18dce3c309b1c",
+        "matches": true,
+        "bytes": 39984
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.common@1.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.common@1.0.so",
+        "sha256": "9d90a2dcb529682c53870e9e05bbe51a245e398167dc705b7e11095f407caa0e",
+        "matches": true,
+        "bytes": 14856
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.common@1.1.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.common@1.1.so",
+        "sha256": "3d276441f7d53d8b62e4b9df77b4c0903c114e003f9ea32ea343dfb3a14cbbdb",
+        "matches": true,
+        "bytes": 14872
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.common@1.2.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.common@1.2.so",
+        "sha256": "c5cb822e2118c708b5b31adafbc9c4a27d9809aa5e17c29e31dc44b0f21e57c4",
+        "matches": true,
+        "bytes": 15024
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.mapper@2.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.mapper@2.0.so",
+        "sha256": "6300e1656552e7aa45c56dd7d68f165cc7a78526626722efd31d92a1a581af6f",
+        "matches": true,
+        "bytes": 111784
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.mapper@2.1.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.mapper@2.1.so",
+        "sha256": "38de27b73e8eb61fb912f3b17b222cad098aa4fabccd9aec53adfc2b07045ddf",
+        "matches": true,
+        "bytes": 115888
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.mapper@3.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.mapper@3.0.so",
+        "sha256": "8a0295debfedadf32d68a3abd39cfed0af8abc2521459a6915c2087986dcda38",
+        "matches": true,
+        "bytes": 120328
+      },
+      {
+        "source_member": "system/system/lib64/android.hardware.graphics.mapper@4.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/android.hardware.graphics.mapper@4.0.so",
+        "sha256": "45a2ae674fb40e92ca4454b455790752e3487ddab0a3f1cf9257657e09843a51",
+        "matches": true,
+        "bytes": 158400
+      },
+      {
+        "source_member": "vendor/lib64/egl/eglSubDriverAndroid.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/egl/eglSubDriverAndroid.so",
+        "sha256": "b2debcc5dfbee1cae2f89969160f990c26a0f7dfaeb1eb73d4d7f16a3d7ca147",
+        "matches": true,
+        "bytes": 105136
+      },
+      {
+        "source_member": "vendor/lib64/egl/libEGL_adreno.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/egl/libEGL_adreno.so",
+        "sha256": "1b1185841cb0897bf2f73c9d3709b44ac8ad425df870ae4651b0f37130bc9922",
+        "matches": true,
+        "bytes": 48104
+      },
+      {
+        "source_member": "vendor/lib64/egl/libGLESv1_CM_adreno.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/egl/libGLESv1_CM_adreno.so",
+        "sha256": "520eb47231df46f9b17a1d153b3cdf1cdf35e409730f3fa31239fbd397a84ce2",
+        "matches": true,
+        "bytes": 266520
+      },
+      {
+        "source_member": "vendor/lib64/egl/libGLESv2_adreno.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/egl/libGLESv2_adreno.so",
+        "sha256": "1593aee75eda868e915df7062b3d5916cc202b57638ac9aacddc2ddc84dd8009",
+        "matches": true,
+        "bytes": 4830360
+      },
+      {
+        "source_member": "vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so",
+        "sha256": "0b2c86a10510dbc40017608440d912bdd07071a2df119674c99fdd6a1662b3d2",
+        "matches": true,
+        "bytes": 98968
+      },
+      {
+        "source_member": "vendor/lib64/hw/gralloc.default.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/hw/gralloc.default.so",
+        "sha256": "3525bb841bdcbaebbe6f6e7540d80e84ab43e5e5ddf6424639c7da700e7b184a",
+        "matches": true,
+        "bytes": 20176
+      },
+      {
+        "source_member": "vendor/lib64/libadreno_utils.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libadreno_utils.so",
+        "sha256": "331e471a950ab6bb731ea11017e97f54eae35b822de5052964d29e84c508538f",
+        "matches": true,
+        "bytes": 93784
+      },
+      {
+        "source_member": "vendor/lib64/libgralloc.qti.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libgralloc.qti.so",
+        "sha256": "79cebcadf733b8d5dd22565b06ce6d1a560660f1241f61f7c14d3c83400f4cb8",
+        "matches": true,
+        "bytes": 37448
+      },
+      {
+        "source_member": "vendor/lib64/libgralloccore.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libgralloccore.so",
+        "sha256": "d9db16b84d41ebe00b1544189f2b44028d6185a4eceb61bba5515a21ae6a0348",
+        "matches": true,
+        "bytes": 146400
+      },
+      {
+        "source_member": "system/system/lib64/libgralloctypes.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libgralloctypes.so",
+        "sha256": "8016dfb70384220782dc940cfb3f46e0292a42d5a07b62aa4f2ec6932513a9c1",
+        "matches": true,
+        "bytes": 81096
+      },
+      {
+        "source_member": "vendor/lib64/libgrallocutils.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libgrallocutils.so",
+        "sha256": "3c544f55435e36abc7286a5380f7abfc73455250d6a886795ac3466fa9905705",
+        "matches": true,
+        "bytes": 142128
+      },
+      {
+        "source_member": "vendor/lib64/libgsl.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libgsl.so",
+        "sha256": "6ec89bc0d933fa6650b1a95e90a8bcdbd6df9a13bd4c9df349fd07f865e12773",
+        "matches": true,
+        "bytes": 2276440
+      },
+      {
+        "source_member": "vendor/lib64/libllvm-glnext.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libllvm-glnext.so",
+        "sha256": "4afcd7df90ffe17ceed48a7b8c2090b7afda0ee4b7c92c5f24218e3e1445160a",
+        "matches": true,
+        "bytes": 1572136
+      },
+      {
+        "source_member": "system/system/lib64/libnativewindow.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libnativewindow.so",
+        "sha256": "a44b5bc2c1db53847ba935b7a3bf7cd5e47aa468688c681fc6aa8a7889286a69",
+        "matches": true,
+        "bytes": 39656
+      },
+      {
+        "source_member": "system/system/lib64/libsync.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libsync.so",
+        "sha256": "ad9c1885025989ca94768222e586ac2eb588d32d364544268fd35d8ee3d27119",
+        "matches": true,
+        "bytes": 14448
+      },
+      {
+        "source_member": "system/system/lib64/libui.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/libui.so",
+        "sha256": "fdc3dfaae5fe19e57319cdfb8e44189b93424f86f3a516418f6d1884974d49bd",
+        "matches": true,
+        "bytes": 465904
+      },
+      {
+        "source_member": "vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so",
+        "sha256": "451862bd4ee9c53377e672402d0a7975fb7b967ec75c3d232e4d9be73727a62b",
+        "matches": true,
+        "bytes": 137448
+      },
+      {
+        "source_member": "vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so",
+        "sha256": "8f4602bca15c125d172751df3391505af9d086d81fe4597ab96b3df3de63f958",
+        "matches": true,
+        "bytes": 132608
+      },
+      {
+        "source_member": "vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so",
+        "sha256": "6c1fe7caa99ac0328255b20db6cf951dbada4e3d4cb44b460a09daf2f3bdb730",
+        "matches": true,
+        "bytes": 151136
+      },
+      {
+        "source_member": "vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "sha256": "8769e82818b902c8924833f585eb0a0b5c7b48d0ea560233f2c6339ad724598a",
+        "matches": true,
+        "bytes": 177616
+      },
+      {
+        "source_member": "vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so",
+        "sha256": "75857145e3b4d63f101689d728ca15845b8e83b9e1b33b4548445086dd4c24e1",
+        "matches": true,
+        "bytes": 156048
+      },
+      {
+        "source_member": "vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.2.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.2.so",
+        "sha256": "07ad93f0a420119622f8670c1621240cb0892aff40dc0e9653e7a44e012f3fe1",
+        "matches": true,
+        "bytes": 178064
+      },
+      {
+        "source_member": "vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.3.so",
+        "destination": "profiles/aera/recovery/root/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.3.so",
+        "sha256": "6a356c04f83828d648c82f23591990b09d9a654702ebb3a84af1f7a2a11667dd",
+        "matches": true,
+        "bytes": 183192
+      },
+      {
+        "source_member": "odm/bin/hw/android.hardware.secure_element-service.qti",
+        "destination": "recovery/root/odm/bin/hw/android.hardware.secure_element-service.qti",
+        "sha256": "21c6aceba74c8343920224d62bf68ec057d684e23250d6999a7a69449d3d0041",
+        "matches": true,
+        "bytes": 62424
+      },
+      {
+        "source_member": "odm/bin/hw/android.hardware.weaver-service.nxp",
+        "destination": "recovery/root/odm/bin/hw/android.hardware.weaver-service.nxp",
+        "sha256": "cf0b270d90ccd74fad7c72a7d8290dcf74e696061fe6b84376f9796cd71295ac",
+        "matches": true,
+        "bytes": 37736
+      },
+      {
+        "source_member": "odm/bin/hw/vendor.oplus.hardware.vibrator-service",
+        "destination": "recovery/root/odm/bin/hw/vendor.oplus.hardware.vibrator-service",
+        "sha256": "6fac2d317af1fa6edb922c56507f39c011c1980f616e2a678a30eb4bfbbb452b",
+        "matches": true,
+        "bytes": 155008
+      },
+      {
+        "source_member": "odm/etc/lra_model_0.conf",
+        "destination": "recovery/root/odm/etc/lra_model_0.conf",
+        "sha256": "e32bc42a3357e09b6e252e947113a1dbb3b2a5857975822d73f7537b83a11303",
+        "matches": true,
+        "bytes": 3104
+      },
+      {
+        "source_member": "odm/etc/ueventd.rc",
+        "destination": "recovery/root/odm/etc/ueventd.rc",
+        "sha256": "7a2e61734ada0973b90d421d5f5aaec6f9f04a5398ad8a7205fb02ec8faf5243",
+        "matches": true,
+        "bytes": 60
+      },
+      {
+        "source_member": "odm/etc/ueventd.reserve.rc",
+        "destination": "recovery/root/odm/etc/ueventd.reserve.rc",
+        "sha256": "8b661d06cb93e263e829937b0932be11b8db1ef8eb27cf47487b984744c7a9ce",
+        "matches": true,
+        "bytes": 1276
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_1.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_1.bin",
+        "sha256": "dbeaf089fe561cff536c7e9e1cdc6d21ef6efba955cc2f7583d3bd3149312138",
+        "matches": true,
+        "bytes": 349
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_10.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_10.bin",
+        "sha256": "71cafac1893d60ad5460387a18bf065f5e8dcc690045d5a6eee181c1e355e55c",
+        "matches": true,
+        "bytes": 338
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_100.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_100.bin",
+        "sha256": "afc49eca9bed34b353711aaa209fd8cde959de9511540f7125403553e1de6312",
+        "matches": true,
+        "bytes": 4183
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_101.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_101.bin",
+        "sha256": "2d3e058dfc35e14505503ed975883860b38aeb5767595354ce2fa6905c69d098",
+        "matches": true,
+        "bytes": 5549
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_102.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_102.bin",
+        "sha256": "f6b06809c6faf0e5046c5e618bfbd089c7433683216c2b2828fe3311cb498a41",
+        "matches": true,
+        "bytes": 9018
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_103.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_103.bin",
+        "sha256": "86b2c2efae9a97675ccdc0a31262cf645844f925f19a9c579160cd050f20a051",
+        "matches": true,
+        "bytes": 13271
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_104.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_104.bin",
+        "sha256": "654a5702baa7c4136d8172eabb68fe144698e07c49d378195e26321a907d45fa",
+        "matches": true,
+        "bytes": 16684
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_105.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_105.bin",
+        "sha256": "3acbeb576d5c693f862c0cb21295dd187734d3ceed3bd2040dd041a9add28b9c",
+        "matches": true,
+        "bytes": 424
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_106.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_106.bin",
+        "sha256": "464e77709c987828bdafb259a64078ad8610a40009e28be48830a682d2cf4388",
+        "matches": true,
+        "bytes": 5955
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_107.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_107.bin",
+        "sha256": "bdb397a6d2152d6f248ae2a6806b5ab2784e2a75242bed8544e181f7a2074667",
+        "matches": true,
+        "bytes": 2307
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_108.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_108.bin",
+        "sha256": "3aa4c7d781beb8868965e1a6f8fa90e8928e514091569e943933be94f649763e",
+        "matches": true,
+        "bytes": 19790
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_109.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_109.bin",
+        "sha256": "b3ed7530730b63db99fbcdbcf7d45ae2923a3feb07e31270733f6871c01bac8c",
+        "matches": true,
+        "bytes": 1642
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_11.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_11.bin",
+        "sha256": "d43235fe16608cbae00a7fef73e0dcde3837b7b379b5ba16687596e74cb1d1dd",
+        "matches": true,
+        "bytes": 496
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_110.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_110.bin",
+        "sha256": "dbeaf089fe561cff536c7e9e1cdc6d21ef6efba955cc2f7583d3bd3149312138",
+        "matches": true,
+        "bytes": 349
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_111.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_111.bin",
+        "sha256": "31e24b53c4c405b0ca499a7cc9ef7e559cd51c169d50e2c90f427bba3c3e5789",
+        "matches": true,
+        "bytes": 441
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_112.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_112.bin",
+        "sha256": "0657020f5f86ad74a3a8879ffcd2f6d06be8409a49ae59a7b794afcfd272b77a",
+        "matches": true,
+        "bytes": 415
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_118.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_118.bin",
+        "sha256": "82faf9066325271ccb35deaf6cb68168ed63b91dfcbb9f56df2627cf877852b0",
+        "matches": true,
+        "bytes": 75262
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_12.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_12.bin",
+        "sha256": "f7d920f404dc52ec5f52894623a5614103f68c5a05df81515aefcf67ae4edd55",
+        "matches": true,
+        "bytes": 338
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_122.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_122.bin",
+        "sha256": "9a650c30910c7d1891022a385bbaf351051e254a7a869f55cb2a4e3d5cf9be99",
+        "matches": true,
+        "bytes": 2414
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_13.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_13.bin",
+        "sha256": "6f9c010a45bc8c16018c86f3c260e7dd7275218f8dfd0c99139bd5b6ad7110a7",
+        "matches": true,
+        "bytes": 402
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_14.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_14.bin",
+        "sha256": "e556abd0f0a1f41fb0f4b0c978b13f858a05a2eee08218b9bf80968a4050f769",
+        "matches": true,
+        "bytes": 180
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_170.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_170.bin",
+        "sha256": "397b0329dad62a5d13f41506740eaa1e2718493f162c77bfbe82210716d32f47",
+        "matches": true,
+        "bytes": 24730
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_2.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_2.bin",
+        "sha256": "f967d141e3afe397700900f8e03993badcf4f024fe529a84ed23b5621424bc15",
+        "matches": true,
+        "bytes": 442
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_3.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_3.bin",
+        "sha256": "e6586a06c48767866361f0f7b1f8e74a2391e302e70bbc7223b649716eab2ea9",
+        "matches": true,
+        "bytes": 905
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_302.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_302.bin",
+        "sha256": "14dd070427912a12a6d789d94b4776098a90b778ecc3624830a00e19f1df3098",
+        "matches": true,
+        "bytes": 415
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_303.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_303.bin",
+        "sha256": "3657a4e0efdf849bad7fb9d89201e796d64709951e20f346f2dfdebecffafa89",
+        "matches": true,
+        "bytes": 248
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_304.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_304.bin",
+        "sha256": "009900f0beb9ab607d6e38dc9b8d7881da41a1c7566df27b2994a04c8c1db39a",
+        "matches": true,
+        "bytes": 415
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_305.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_305.bin",
+        "sha256": "3657a4e0efdf849bad7fb9d89201e796d64709951e20f346f2dfdebecffafa89",
+        "matches": true,
+        "bytes": 248
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_308.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_308.bin",
+        "sha256": "6ba806c0896253fab84eb0a949739f6640b54e194a0dc858177b6f14c1561bbb",
+        "matches": true,
+        "bytes": 6397
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_318.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_318.bin",
+        "sha256": "9d964ce6227eb48940a79578fe592651fbe871b75bb366762896b7eb1c6176fb",
+        "matches": true,
+        "bytes": 3045
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_362.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_362.bin",
+        "sha256": "735fb6580b1f0cf8a8abce950d42f98d5c2df6f2cc33bf2d0a6334c4e0cf461b",
+        "matches": true,
+        "bytes": 14400
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_363.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_363.bin",
+        "sha256": "63de67d83bd288944dbf71700bca0100401fe0ddad8b90b126878f5fdabd3970",
+        "matches": true,
+        "bytes": 2605
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_364.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_364.bin",
+        "sha256": "ecd818ef71cdecc6486e93a46238b733e7291830971f8eb5439fa2e6a8b9f945",
+        "matches": true,
+        "bytes": 3834
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_365.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_365.bin",
+        "sha256": "c7043d08fa4007d6ef05eda5a084089625db4a75d751d95c69e59a23dc4e9927",
+        "matches": true,
+        "bytes": 4759
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_4.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_4.bin",
+        "sha256": "f967d141e3afe397700900f8e03993badcf4f024fe529a84ed23b5621424bc15",
+        "matches": true,
+        "bytes": 442
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_41.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_41.bin",
+        "sha256": "7a345ec4c6ee46e0c87f7eeb3842d36e750b5eaabeaf6598115b95f3d7f00ed8",
+        "matches": true,
+        "bytes": 65633
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_42.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_42.bin",
+        "sha256": "75ca0eb317a32c53290e8f6f2f44b97812cb6ebbaf7bc9857446f189a27f685d",
+        "matches": true,
+        "bytes": 49813
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_43.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_43.bin",
+        "sha256": "5f091dfc6622fe54fc74b0b4bb633f47ce8712498e79a81c8b1f0187c3d6262b",
+        "matches": true,
+        "bytes": 94840
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_44.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_44.bin",
+        "sha256": "d68ec7b1ac280db883e7f2fcd8fd1e0ad256009a3bee63ce52178d18ed997a6b",
+        "matches": true,
+        "bytes": 122223
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_45.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_45.bin",
+        "sha256": "a1040832fcafce00669743f78ef2287ac89928fdf76d16d3e667f93d292da65c",
+        "matches": true,
+        "bytes": 108338
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_46.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_46.bin",
+        "sha256": "444e17b14da959135bd0179df45e31eacd053cbe9b0ebd4452c3560c47ae3e4d",
+        "matches": true,
+        "bytes": 5198
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_47.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_47.bin",
+        "sha256": "63de67d83bd288944dbf71700bca0100401fe0ddad8b90b126878f5fdabd3970",
+        "matches": true,
+        "bytes": 2605
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_5.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_5.bin",
+        "sha256": "04fcb751abfe2d21c3a97ec108217bceabcefa8401ac5bced91e6a750e7551ab",
+        "matches": true,
+        "bytes": 1454
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_51.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_51.bin",
+        "sha256": "7608276a5500b27bde783a61b94b5133b7c7317ab2bd36dcc8ffd1674d42e633",
+        "matches": true,
+        "bytes": 72009
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_52.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_52.bin",
+        "sha256": "e5fb89f580af68e68341b99d45863c058cea7ff07aa7ad09b3a331ec7c178b75",
+        "matches": true,
+        "bytes": 72000
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_53.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_53.bin",
+        "sha256": "db646d972e6a2743d21298f9907ec2df9bc903fbceee8e0bd44a27807e056067",
+        "matches": true,
+        "bytes": 48000
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_54.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_54.bin",
+        "sha256": "b9589ebbbc58c91d0968af66988771475a83edbab30170a943e285ea1c6be676",
+        "matches": true,
+        "bytes": 3424
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_55.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_55.bin",
+        "sha256": "b6a40845ea7b01af585796e1b5b66e72e6f6da9d8692b2712ace662142a5929e",
+        "matches": true,
+        "bytes": 13649
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_56.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_56.bin",
+        "sha256": "940047080e66d42902f1cc7bb25cad168047efb7ebef59d0ada7e8d1a9f43e00",
+        "matches": true,
+        "bytes": 5227
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_59.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_59.bin",
+        "sha256": "e2cbc4a847ca5acc1cd9155dfd42cf77d43ddfe31b330fdbe114cce1e33d366d",
+        "matches": true,
+        "bytes": 264010
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_6.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_6.bin",
+        "sha256": "0657020f5f86ad74a3a8879ffcd2f6d06be8409a49ae59a7b794afcfd272b77a",
+        "matches": true,
+        "bytes": 415
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_60.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_60.bin",
+        "sha256": "1a689e1758f64fa856dd43b49f58d5be817c418dd66e4fe6d3e3059aa1909ffa",
+        "matches": true,
+        "bytes": 3865
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_61.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_61.bin",
+        "sha256": "75e3827b536bb90da073c89ea03d23456c5c22c1db7eb224046f79956a3ff9d2",
+        "matches": true,
+        "bytes": 3522
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_62.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_62.bin",
+        "sha256": "3b7a660157625da558bdace3b004b6e075c32feaba999ddd81ba541e493093fb",
+        "matches": true,
+        "bytes": 8415
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_63.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_63.bin",
+        "sha256": "baa110e434fcd3304dc6da875691ba4bcffb2b286805b3f411b7cb0c58a7d4bb",
+        "matches": true,
+        "bytes": 8665
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_64.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_64.bin",
+        "sha256": "4f25f88d7a85455453b559a7328dd716512e6fae4e6ec6bc322a9a2bd8266469",
+        "matches": true,
+        "bytes": 17511
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_65.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_65.bin",
+        "sha256": "5f07a27f104e62f7345ed2d235ff2476485bd1ea226b9014d347fef9903ecbac",
+        "matches": true,
+        "bytes": 10894
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_66.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_66.bin",
+        "sha256": "11cbd3f46945f82630836447f98121c4d5f2568d9e260a77e1dd6c362e4507ef",
+        "matches": true,
+        "bytes": 9866
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_67.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_67.bin",
+        "sha256": "c653df0dcf0aba5dcc6b63747175386a9aab75e91e590cfc508a86839726ec16",
+        "matches": true,
+        "bytes": 12871
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_68.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_68.bin",
+        "sha256": "7651c369e92f1b899d7a63b94987dba54fe83b70c46e1def92cb9fa531f4d3c9",
+        "matches": true,
+        "bytes": 13765
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_69.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_69.bin",
+        "sha256": "77135d2991aa8a6351a2c4c3546863cb79e4f0f51f99af5b6bc6b86de40c3f72",
+        "matches": true,
+        "bytes": 23142
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_7.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_7.bin",
+        "sha256": "1e114ac306ebc400a717c970e22c71ee2579db653426cce41145844c418ec107",
+        "matches": true,
+        "bytes": 234
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_8.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_8.bin",
+        "sha256": "dffab2d04b10a7b088e88067c9db39dbaecd9927af994017c8184a24de4cc4f8",
+        "matches": true,
+        "bytes": 378
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/def/effect_9.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/def/effect_9.bin",
+        "sha256": "283a4e127ed9f521596ad84eb53dc47810da62be05dac4ac4ef86a237b821767",
+        "matches": true,
+        "bytes": 139
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_1.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_1.bin",
+        "sha256": "706bcfb502e9433cf7fe5743db7cfc269837ca4bb4a97c7eeec5b11b58834984",
+        "matches": true,
+        "bytes": 853
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_105.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_105.bin",
+        "sha256": "0d8ff631abbb6a998ac01e36e89e5f7205d4d86d26f0d9a5a507063505362be9",
+        "matches": true,
+        "bytes": 276
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_106.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_106.bin",
+        "sha256": "deef8c3a9d53fce9166498729b389f8028d290fd1acb95ed8c49a37172de9803",
+        "matches": true,
+        "bytes": 5955
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_107.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_107.bin",
+        "sha256": "6553f6814ea0a01780997f0ddda6e198decdaca409ae035855b5b2474367708c",
+        "matches": true,
+        "bytes": 2307
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_109.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_109.bin",
+        "sha256": "d3ddf552cb1e9a18248fcdaa54a2b4f0c89302b6c3d17f237a2b64ce81b36cab",
+        "matches": true,
+        "bytes": 870
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_2.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_2.bin",
+        "sha256": "d3ddf552cb1e9a18248fcdaa54a2b4f0c89302b6c3d17f237a2b64ce81b36cab",
+        "matches": true,
+        "bytes": 870
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_3.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_3.bin",
+        "sha256": "75e487d92a876a83a0c6ff8ee0efc70c2633701801ee108cd33263bd796855d5",
+        "matches": true,
+        "bytes": 1108
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_4.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_4.bin",
+        "sha256": "d3ddf552cb1e9a18248fcdaa54a2b4f0c89302b6c3d17f237a2b64ce81b36cab",
+        "matches": true,
+        "bytes": 870
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_46.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_46.bin",
+        "sha256": "5e4df9f8d5ce54b642b30ee5f6401ec79ec3885c46eba1e5115ebfd1b1eade1c",
+        "matches": true,
+        "bytes": 4720
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_47.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_47.bin",
+        "sha256": "75688d108150fdcded0785bdb432b642a297b81a443737bd05895e4a86e0ebf1",
+        "matches": true,
+        "bytes": 3834
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_54.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_54.bin",
+        "sha256": "bc59e9db100d6dfa467562417d93753cbf41ef96f1d2e9ea4c37256c56f42c59",
+        "matches": true,
+        "bytes": 2604
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_6.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_6.bin",
+        "sha256": "d3ddf552cb1e9a18248fcdaa54a2b4f0c89302b6c3d17f237a2b64ce81b36cab",
+        "matches": true,
+        "bytes": 870
+      },
+      {
+        "source_member": "odm/etc/vibrator/809/soft/effect_7.bin",
+        "destination": "recovery/root/odm/etc/vibrator/809/soft/effect_7.bin",
+        "sha256": "ebcfae8d654629f24858cdbecd701506062c692a92f315f46980c3889fbbd6d1",
+        "matches": true,
+        "bytes": 427
+      },
+      {
+        "source_member": "odm/etc/vibrator/vibrator_effect.json",
+        "destination": "recovery/root/odm/etc/vibrator/vibrator_effect.json",
+        "sha256": "02390707887a4dee9e5f2c162501d5a9fac7cd09c9a1fe456999120345cf5f60",
+        "matches": true,
+        "bytes": 12796
+      },
+      {
+        "source_member": "odm/etc/vintf/manifest/android.hardware.weaver-service.nxp.xml",
+        "destination": "recovery/root/odm/etc/vintf/manifest/android.hardware.weaver-service.nxp.xml",
+        "sha256": "5369c71b2f4245f4c72d788d7c0be43fdee5dd8aa1ec5f1ae48dfcfca6b30b79",
+        "matches": true,
+        "bytes": 275
+      },
+      {
+        "source_member": "odm/etc/vintf/manifest/manifest_oplus_weaver_aidl.xml",
+        "destination": "recovery/root/odm/etc/vintf/manifest/manifest_oplus_weaver_aidl.xml",
+        "sha256": "fa19fe93d5be930b421736c9ed3b7eaf7fc05689682562beb1a7e1850ab729b3",
+        "matches": true,
+        "bytes": 209
+      },
+      {
+        "source_member": "odm/etc/vintf/manifest/secure_element-service.xml",
+        "destination": "recovery/root/odm/etc/vintf/manifest/secure_element-service.xml",
+        "sha256": "d7524b287703eb45390c023e226f42fafdacb9511dc876079376d8ace0c41df9",
+        "matches": true,
+        "bytes": 241
+      },
+      {
+        "source_member": "odm/etc/vintf/manifest/secure_element_omapi_service.xml",
+        "destination": "recovery/root/odm/etc/vintf/manifest/secure_element_omapi_service.xml",
+        "sha256": "7b581c593f6b808c59bcdee67343debeaa471a14d9600e4a14a12ebb6d233a34",
+        "matches": true,
+        "bytes": 278
+      },
+      {
+        "source_member": "odm/etc/vintf/manifest/vibrator-default.xml",
+        "destination": "recovery/root/odm/etc/vintf/manifest/vibrator-default.xml",
+        "sha256": "a23edac889657691063ae2fe22b0408f64b79175ab0ca5fd766b17da94658a7c",
+        "matches": true,
+        "bytes": 205
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F0/WAVE_MMAP.txt",
+        "destination": "recovery/root/odm/etc/wave_lib/F0/WAVE_MMAP.txt",
+        "sha256": "86823f0813619e2281000043356efbecea0a4b192489c29dfa267a4b1be25a13",
+        "matches": true,
+        "bytes": 170
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F0/wave_he_short_f0_162_0.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F0/wave_he_short_f0_162_0.bin",
+        "sha256": "270f6f4f04d3e2333e7292ba17c26dea105804b9033414175ded521b46f380c6",
+        "matches": true,
+        "bytes": 533
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F0/wave_he_short_f0_162_1.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F0/wave_he_short_f0_162_1.bin",
+        "sha256": "be3dcdfe8ce67cf2d7bb648953c4631ecf144e36e05b7250a75ddc5c241ceba0",
+        "matches": true,
+        "bytes": 435
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F0/wave_he_short_f0_162_2.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F0/wave_he_short_f0_162_2.bin",
+        "sha256": "e81737896ba44bea0f5f6531deb4c293f9ffa7add96611c3cfa3258a0a7f6edb",
+        "matches": true,
+        "bytes": 364
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F0/wave_he_short_f0_162_3.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F0/wave_he_short_f0_162_3.bin",
+        "sha256": "d8caf589b98bee83fd7084fb18581f2784eee0c0bac9c832d40c84700550d4bb",
+        "matches": true,
+        "bytes": 360
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F0/wave_he_short_f0_162_4.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F0/wave_he_short_f0_162_4.bin",
+        "sha256": "736c82006f4e639a600856941debf9f4aa1811572bf350cf40f660813027fff2",
+        "matches": true,
+        "bytes": 226
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F1/WAVE_MMAP.txt",
+        "destination": "recovery/root/odm/etc/wave_lib/F1/WAVE_MMAP.txt",
+        "sha256": "b9238e6da07cc36f560cc63e4c1d8ef6a586733f6d64850cff77640cd43be7d2",
+        "matches": true,
+        "bytes": 170
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F1/wave_he_short_f0_166_0.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F1/wave_he_short_f0_166_0.bin",
+        "sha256": "32ab5e8de9aa469542012acee2d70a2c7c98442443191c441cd4041eb97635b6",
+        "matches": true,
+        "bytes": 520
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F1/wave_he_short_f0_166_1.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F1/wave_he_short_f0_166_1.bin",
+        "sha256": "b0771f31997488ebdc9d0c477e20f53373c3aebdee63df35843df047d267944a",
+        "matches": true,
+        "bytes": 425
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F1/wave_he_short_f0_166_2.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F1/wave_he_short_f0_166_2.bin",
+        "sha256": "b023e755c8dc9866de8f6abd33dadcfa22544251e42a4d1700ecfb43b92c184e",
+        "matches": true,
+        "bytes": 355
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F1/wave_he_short_f0_166_3.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F1/wave_he_short_f0_166_3.bin",
+        "sha256": "b0c463880982210a57ef33f1be1e3e1f35405c8ccfed362119a255623b40fa87",
+        "matches": true,
+        "bytes": 352
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F1/wave_he_short_f0_166_4.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F1/wave_he_short_f0_166_4.bin",
+        "sha256": "dfa508f2e1f362c2003a110832a810e37f5a13e122d30141aa6317212839806f",
+        "matches": true,
+        "bytes": 221
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F2/WAVE_MMAP.txt",
+        "destination": "recovery/root/odm/etc/wave_lib/F2/WAVE_MMAP.txt",
+        "sha256": "b67fb80fa810854684387bfb269a48ddc111e68c9c1e475bba81e3ae86239f45",
+        "matches": true,
+        "bytes": 170
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F2/wave_he_short_f0_170_0.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F2/wave_he_short_f0_170_0.bin",
+        "sha256": "3883b3e1e1892e58c3558feb41459f93c3537b4b16db7a8c625c6974fa8f253e",
+        "matches": true,
+        "bytes": 508
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F2/wave_he_short_f0_170_1.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F2/wave_he_short_f0_170_1.bin",
+        "sha256": "84b39da574ca0a0f0daf8a965916cc734bce22813baa3d77df5de44921450f89",
+        "matches": true,
+        "bytes": 415
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F2/wave_he_short_f0_170_2.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F2/wave_he_short_f0_170_2.bin",
+        "sha256": "bc688671cd461fe0a1bf26d2a72887c6fc104f8a8e3b8f37b52ac1858a35df9e",
+        "matches": true,
+        "bytes": 346
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F2/wave_he_short_f0_170_3.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F2/wave_he_short_f0_170_3.bin",
+        "sha256": "a12c5f30a509ff2374a4b22b5af95fed224cb9dfedd173f94eecefce11580177",
+        "matches": true,
+        "bytes": 343
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F2/wave_he_short_f0_170_4.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F2/wave_he_short_f0_170_4.bin",
+        "sha256": "4d2fe8d377f6842802de2ca397d342c820cc85f170369e4f63902f82b1a79ebe",
+        "matches": true,
+        "bytes": 215
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F3/WAVE_MMAP.txt",
+        "destination": "recovery/root/odm/etc/wave_lib/F3/WAVE_MMAP.txt",
+        "sha256": "eaffb7957160a15a7c1be73951532361b59306fe088ff21412e8b84affb69f64",
+        "matches": true,
+        "bytes": 170
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F3/wave_he_short_f0_174_0.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F3/wave_he_short_f0_174_0.bin",
+        "sha256": "18c1af3a90af72ec8a61354b020611d8d0f8b6b8cd717f3329f71d4f471ff344",
+        "matches": true,
+        "bytes": 496
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F3/wave_he_short_f0_174_1.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F3/wave_he_short_f0_174_1.bin",
+        "sha256": "a23c13321a8b2a4b978076475b96551731688ece5a507f7707bfe511e48273bf",
+        "matches": true,
+        "bytes": 405
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F3/wave_he_short_f0_174_2.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F3/wave_he_short_f0_174_2.bin",
+        "sha256": "602ccbae70a73b0208df65b57d55546fa7abfd7fd1457685507ff062cbcaf3c9",
+        "matches": true,
+        "bytes": 338
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F3/wave_he_short_f0_174_3.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F3/wave_he_short_f0_174_3.bin",
+        "sha256": "e19d29a1933c01de9c1e399aee5c02abae0deb251435eefb8d293730a15d79f4",
+        "matches": true,
+        "bytes": 335
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F3/wave_he_short_f0_174_4.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F3/wave_he_short_f0_174_4.bin",
+        "sha256": "00cd747b7aa8a9fe55db067524c6ec6cbced49927e08280c2f338e3909afd9d1",
+        "matches": true,
+        "bytes": 210
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F4/WAVE_MMAP.txt",
+        "destination": "recovery/root/odm/etc/wave_lib/F4/WAVE_MMAP.txt",
+        "sha256": "d51f54f6d55386c7cd3a5d9b6736893a8ff6011e145fafde52a08fb7d51f3089",
+        "matches": true,
+        "bytes": 170
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F4/wave_he_short_f0_178_0.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F4/wave_he_short_f0_178_0.bin",
+        "sha256": "9363ed6a90b97744a150c4658d066d1ead93e323d10c897dbed3fd54dac3f353",
+        "matches": true,
+        "bytes": 485
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F4/wave_he_short_f0_178_1.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F4/wave_he_short_f0_178_1.bin",
+        "sha256": "70b5516744dd01d6c4bc29ff2cb11d4ff6d969a2fb9398c107b45665685271e4",
+        "matches": true,
+        "bytes": 396
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F4/wave_he_short_f0_178_2.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F4/wave_he_short_f0_178_2.bin",
+        "sha256": "ce21acab6ac55d67b4d9baaa052a6f1a139f3e04d1b8ab0ab9632e18e18c89db",
+        "matches": true,
+        "bytes": 331
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F4/wave_he_short_f0_178_3.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F4/wave_he_short_f0_178_3.bin",
+        "sha256": "2afee0699f700628c84397a37426e14cdbb77cc6e00ffd39ac4931f767b03202",
+        "matches": true,
+        "bytes": 328
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F4/wave_he_short_f0_178_4.bin",
+        "destination": "recovery/root/odm/etc/wave_lib/F4/wave_he_short_f0_178_4.bin",
+        "sha256": "4434458a64e145815ea921dec545554757fb3d163c2fb9a660cdf7f9ba55ef04",
+        "matches": true,
+        "bytes": 206
+      },
+      {
+        "source_member": "odm/etc/wave_lib/F_MMAP.txt",
+        "destination": "recovery/root/odm/etc/wave_lib/F_MMAP.txt",
+        "sha256": "d1955227b4fd57cfae273b5db3f2aa24b61a00d3ce80bd3b9707614d9008af6b",
+        "matches": true,
+        "bytes": 58
+      },
+      {
+        "source_member": "odm/lib64/android.hardware.secure_element-V1-ndk.so",
+        "destination": "recovery/root/odm/lib64/android.hardware.secure_element-V1-ndk.so",
+        "sha256": "911eb141b63015a65414a7721fb76be8b7bddfd17ddcceb3f762859742fec81a",
+        "matches": true,
+        "bytes": 72152
+      },
+      {
+        "source_member": "odm/lib64/android.hardware.secure_element@1.0.so",
+        "destination": "recovery/root/odm/lib64/android.hardware.secure_element@1.0.so",
+        "sha256": "c4efbea228c24a8b8c147bd77a6cd8bbb9d47d60411b83590311b38b66cb64a8",
+        "matches": true,
+        "bytes": 191560
+      },
+      {
+        "source_member": "odm/lib64/android.hardware.secure_element@1.1.so",
+        "destination": "recovery/root/odm/lib64/android.hardware.secure_element@1.1.so",
+        "sha256": "05f5622e24da0671d760d050744659161e10990ecf50ca7d4c29cbf76a7883fe",
+        "matches": true,
+        "bytes": 182968
+      },
+      {
+        "source_member": "odm/lib64/android.hardware.secure_element@1.2.so",
+        "destination": "recovery/root/odm/lib64/android.hardware.secure_element@1.2.so",
+        "sha256": "3a8c71d147276096a22abd14865251e7fcc905663b239fdff2394c34140798be",
+        "matches": true,
+        "bytes": 127728
+      },
+      {
+        "source_member": "odm/lib64/android.hardware.vibrator-V2-ndk.so",
+        "destination": "recovery/root/odm/lib64/android.hardware.vibrator-V2-ndk.so",
+        "sha256": "3957705cb7aed5acf4fdb79abfd97d9003289ed03d7dc3d1e4b1931db72354b6",
+        "matches": true,
+        "bytes": 131776
+      },
+      {
+        "source_member": "odm/lib64/android.hardware.weaver-V2-ndk.so",
+        "destination": "recovery/root/odm/lib64/android.hardware.weaver-V2-ndk.so",
+        "sha256": "92d9a506f4c359e50d1cf4ef37507c26c3180955f40341f28acd7ef88efa397b",
+        "matches": true,
+        "bytes": 50496
+      },
+      {
+        "source_member": "odm/lib64/android.se.omapi-V1-ndk.so",
+        "destination": "recovery/root/odm/lib64/android.se.omapi-V1-ndk.so",
+        "sha256": "be8365779db54b7dd837ad8e19c5e3d03d990926c0abfa70efda36b568138be9",
+        "matches": true,
+        "bytes": 111424
+      },
+      {
+        "source_member": "odm/lib64/ese_weaver.so",
+        "destination": "recovery/root/odm/lib64/ese_weaver.so",
+        "sha256": "ea9253ee284909d3b641ebe6278629928a2994280e4d1e0682899e870fa701f9",
+        "matches": true,
+        "bytes": 57664
+      },
+      {
+        "source_member": "odm/lib64/libaacvibrator.so",
+        "destination": "recovery/root/odm/lib64/libaacvibrator.so",
+        "sha256": "40dba920601a27cbbe08303db0b6c0d677026e33040cce89f5873115ef13b9c5",
+        "matches": true,
+        "bytes": 139160
+      },
+      {
+        "source_member": "odm/lib64/libjc_keymint_transport_nxp.so",
+        "destination": "recovery/root/odm/lib64/libjc_keymint_transport_nxp.so",
+        "sha256": "28290c10ba1551e81fbcd6e9d32235f9677402f1554f6ab16e03f9d3ec29a982",
+        "matches": true,
+        "bytes": 110000
+      },
+      {
+        "source_member": "odm/lib64/liboplusvibratoreffect.so",
+        "destination": "recovery/root/odm/lib64/liboplusvibratoreffect.so",
+        "sha256": "6f1744488b8a277ee860392bec7162480ab925cdbc08ba7d3b7b4f6dfad78870",
+        "matches": true,
+        "bytes": 5798192
+      },
+      {
+        "source_member": "odm/lib64/libsivibrator.so",
+        "destination": "recovery/root/odm/lib64/libsivibrator.so",
+        "sha256": "fd899bf2f5396a32c57dbe84806753749d0e96ef2dc850878a6a0f65e7be435b",
+        "matches": true,
+        "bytes": 271744
+      },
+      {
+        "source_member": "odm/lib64/libtfavib.so",
+        "destination": "recovery/root/odm/lib64/libtfavib.so",
+        "sha256": "6005536eda38fb32bad63b3a78d028c0ad461545654edabc1650598d0688f911",
+        "matches": true,
+        "bytes": 122400
+      },
+      {
+        "source_member": "odm/lib64/vendor.aac.hardware.richtap.vibrator-V2-ndk.so",
+        "destination": "recovery/root/odm/lib64/vendor.aac.hardware.richtap.vibrator-V2-ndk.so",
+        "sha256": "92c6df5476fcd49cb0881bc6d3615bd219d1d72f4a85735cf4888d8b868b90db",
+        "matches": true,
+        "bytes": 67768
+      },
+      {
+        "source_member": "odm/lib64/vendor.oplus.hardware.oplusvibrator-V2-ndk.so",
+        "destination": "recovery/root/odm/lib64/vendor.oplus.hardware.oplusvibrator-V2-ndk.so",
+        "sha256": "fbfb82cac2c9eb4d495ea60ce98999dd9d65e0e396f689ea877713f7d2381b77",
+        "matches": true,
+        "bytes": 71920
+      },
+      {
+        "source_member": "odm/lib64/vendor.oplus.hardware.vibrator-V1-ndk.so",
+        "destination": "recovery/root/odm/lib64/vendor.oplus.hardware.vibrator-V1-ndk.so",
+        "sha256": "1839228e15dab84d86d5f6c7507deb89271cbff740bb5876d5629fc451bf2a43",
+        "matches": true,
+        "bytes": 42104
+      },
+      {
+        "source_member": "odm/lib64/vendor.oplus.hardware.weaver-V1-ndk.so",
+        "destination": "recovery/root/odm/lib64/vendor.oplus.hardware.weaver-V1-ndk.so",
+        "sha256": "02dafdca257cab84f2e8009747207c165d4295086d6afc46b5f6aa1181580789",
+        "matches": true,
+        "bytes": 33432
+      },
+      {
+        "source_member": "vendor/bin/hw/android.hardware.boot-service.qti",
+        "destination": "recovery/root/vendor/bin/hw/android.hardware.boot-service.qti",
+        "sha256": "71ea279338bab19be2d805f4ad5dd8fff5b55f29ba6713f0eef1820ef721c82e",
+        "matches": true,
+        "bytes": 29744
+      },
+      {
+        "source_member": "vendor/bin/hw/android.hardware.gatekeeper-service-qti",
+        "destination": "recovery/root/vendor/bin/hw/android.hardware.gatekeeper-service-qti",
+        "sha256": "61b2d6643ede5a859d6798ffd344b1f1ee8314757f113cd518a7bd550383b6af",
+        "matches": true,
+        "bytes": 15056
+      },
+      {
+        "source_member": "vendor/bin/hw/android.hardware.health-service.qti",
+        "destination": "recovery/root/vendor/bin/hw/android.hardware.health-service.qti",
+        "sha256": "885f184455998ca2e7affd01c8988cf5957335636c590ccedd5d736f0a68a8da",
+        "matches": true,
+        "bytes": 261744
+      },
+      {
+        "source_member": "vendor/bin/hw/android.hardware.security.keymint-service-qti",
+        "destination": "recovery/root/vendor/bin/hw/android.hardware.security.keymint-service-qti",
+        "sha256": "28435ee7b70c30db6b6bcc6c2726ee8430ffd09d05389bf027e061150976f8f1",
+        "matches": true,
+        "bytes": 45312
+      },
+      {
+        "source_member": "vendor/bin/qseecomd",
+        "destination": "recovery/root/vendor/bin/qseecomd",
+        "sha256": "b71fda6ad88d60a414a7f5465df229be93cdad559cb50980de3b9d6b3d38ea65",
+        "matches": true,
+        "bytes": 45752
+      },
+      {
+        "source_member": "vendor/bin/ssgtzd",
+        "destination": "recovery/root/vendor/bin/ssgtzd",
+        "sha256": "a7a7fefd510dddc6910a5c6535ee3ea1667e92fae73059321cefc07beaf5e5a8",
+        "matches": true,
+        "bytes": 172200
+      },
+      {
+        "source_member": "vendor/etc/gpfspath_oem_config.xml",
+        "destination": "recovery/root/vendor/etc/gpfspath_oem_config.xml",
+        "sha256": "f33b193963bbbee24df9de611384139959aa3080f956b6e908abab4cee616f07",
+        "matches": true,
+        "bytes": 2129
+      },
+      {
+        "source_member": "vendor/etc/group",
+        "destination": "recovery/root/vendor/etc/group",
+        "sha256": "bdb522400a04a63292b0b0804bc2a9e77473a2677df04962cde1ae59f538c504",
+        "matches": true,
+        "bytes": 413
+      },
+      {
+        "source_member": "vendor/etc/hal_uuid_map_config.xml",
+        "destination": "recovery/root/vendor/etc/hal_uuid_map_config.xml",
+        "sha256": "b8ea9b0d74e25ac544993cd628f97a59789c3f2c6a999af471928fb7bc88bdf5",
+        "matches": true,
+        "bytes": 2668
+      },
+      {
+        "source_member": "vendor/etc/passwd",
+        "destination": "recovery/root/vendor/etc/passwd",
+        "sha256": "e323a896318c6cd78bfa23f09ac65fea669088c37fef4e46ea24fa0bd7c6f206",
+        "matches": true,
+        "bytes": 683
+      },
+      {
+        "source_member": "vendor/etc/ssg/ta_config.json",
+        "destination": "recovery/root/vendor/etc/ssg/ta_config.json",
+        "sha256": "484f4fffd7df268110d6ade96659274c72dd6bdb046d463471994b0e0213f309",
+        "matches": true,
+        "bytes": 1207
+      },
+      {
+        "source_member": "vendor/etc/ueventd.rc",
+        "destination": "recovery/root/vendor/etc/ueventd.rc",
+        "sha256": "46160754c43dbd2cc7bea1687833fb7e115c842b66952b5806573332f805dd6c",
+        "matches": true,
+        "bytes": 34909
+      },
+      {
+        "source_member": "vendor/etc/vintf/manifest/android.hardware.health-service.qti.xml",
+        "destination": "recovery/root/vendor/etc/vintf/manifest/android.hardware.health-service.qti.xml",
+        "sha256": "b582d43ce9b0d4a554a033de2cfbf270210d2a9a7e1c6d09b66c03d95c3ed67d",
+        "matches": true,
+        "bytes": 337
+      },
+      {
+        "source_member": "vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml",
+        "destination": "recovery/root/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml",
+        "sha256": "6edd7ae3f45424b9c96f714889efc2affefd48d37492fa326994f138edf898c2",
+        "matches": true,
+        "bytes": 1971
+      },
+      {
+        "source_member": "vendor/etc/vintf/manifest/boot-service.qti.xml",
+        "destination": "recovery/root/vendor/etc/vintf/manifest/boot-service.qti.xml",
+        "sha256": "6fd2525ff6ff75166a8167bd8f7b244c9cac22270ad7d0284a20b6bcfa7a7202",
+        "matches": true,
+        "bytes": 301
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.boot-V1-ndk.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.boot-V1-ndk.so",
+        "sha256": "87077c89bbb0f92a7647a1366a34cd52ccdd48e25a3eb9f05e60d06c2388db18",
+        "matches": true,
+        "bytes": 58856
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.boot@1.0.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.boot@1.0.so",
+        "sha256": "b4ee8bfa5653d1b3279c489e08f662a295fd79cbb7d83f4cb2870bcaa6740b43",
+        "matches": true,
+        "bytes": 127592
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.boot@1.1.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.boot@1.1.so",
+        "sha256": "076030907378a35c09a25c142a8ff3e0043a44fabfb49da93e145a8759f93bd1",
+        "matches": true,
+        "bytes": 118776
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.gatekeeper-V1-ndk.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.gatekeeper-V1-ndk.so",
+        "sha256": "11484ca02469edfcbab0449a33519944e86f120d6d664c9282ee4a68e2e5dd93",
+        "matches": true,
+        "bytes": 50624
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.health-V2-ndk.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.health-V2-ndk.so",
+        "sha256": "8067cfefeb3bb632768d4c5237f7c4a847dcb35876eb7bfa932f2cb0f33cc858",
+        "matches": true,
+        "bytes": 93216
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.keymaster@3.0.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.keymaster@3.0.so",
+        "sha256": "a0a7be7c518830ff6ebf57aba62b973057e4012c20c950c86a7a2e53ee5746c5",
+        "matches": true,
+        "bytes": 182064
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.keymaster@4.0.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.keymaster@4.0.so",
+        "sha256": "609b64c090f0dce567008f072f28bc0c223b6dbd176da722eee1871bfc1aa21e",
+        "matches": true,
+        "bytes": 209632
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.keymaster@4.1.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.keymaster@4.1.so",
+        "sha256": "422a0c271f93d4480f15c8229435e6d120278e303f7753a25cb54fbe19e83d0d",
+        "matches": true,
+        "bytes": 150936
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.secure_element@1.0.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.secure_element@1.0.so",
+        "sha256": "c4efbea228c24a8b8c147bd77a6cd8bbb9d47d60411b83590311b38b66cb64a8",
+        "matches": true,
+        "bytes": 191560
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.security.keymint-V3-ndk.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.security.keymint-V3-ndk.so",
+        "sha256": "8f7178d6b1a5ed7a70f10658fc745a951b8ed4c1fdec205231f2578af11d5e55",
+        "matches": true,
+        "bytes": 132736
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.security.rkp-V3-ndk.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.security.rkp-V3-ndk.so",
+        "sha256": "e1623dc3fbb03b000560a5f5fed2cd1b8a4d0aecd4ceeb3cdcf84f880ceda4e4",
+        "matches": true,
+        "bytes": 58976
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.security.secureclock-V1-ndk.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.security.secureclock-V1-ndk.so",
+        "sha256": "f6733e3b99512a1f2f523715a893e02570b5db900dafe405008c02bc6495fc90",
+        "matches": true,
+        "bytes": 46216
+      },
+      {
+        "source_member": "vendor/lib64/android.hardware.security.sharedsecret-V1-ndk.so",
+        "destination": "recovery/root/vendor/lib64/android.hardware.security.sharedsecret-V1-ndk.so",
+        "sha256": "25cc7db316530b4d07805b77853f13e212deb8b5017b342f5590e9e07e6815cc",
+        "matches": true,
+        "bytes": 50560
+      },
+      {
+        "source_member": "vendor/lib64/hw/libEseUtils.so",
+        "destination": "recovery/root/vendor/lib64/hw/libEseUtils.so",
+        "sha256": "6240f4022cd7f32160faa8981b07d03c9f61e025b540ac323b63be3bf7fd4e8c",
+        "matches": true,
+        "bytes": 14856
+      },
+      {
+        "source_member": "vendor/lib64/hw/libqtigatekeeper.so",
+        "destination": "recovery/root/vendor/lib64/hw/libqtigatekeeper.so",
+        "sha256": "eebf4413e68fdf7e66df0b3c8bdb71e802e405ac46722528621be659094c0658",
+        "matches": true,
+        "bytes": 70720
+      },
+      {
+        "source_member": "vendor/lib64/libGPQeSE.so",
+        "destination": "recovery/root/vendor/lib64/libGPQeSE.so",
+        "sha256": "5307085264c26afd2f2ef643d386d4eb5be18fa70f06a68f477465bd9ea71384",
+        "matches": true,
+        "bytes": 41040
+      },
+      {
+        "source_member": "vendor/lib64/libGPTEE_vendor.so",
+        "destination": "recovery/root/vendor/lib64/libGPTEE_vendor.so",
+        "sha256": "36de500efc9c8ce46976996ecb9f68355234c474fc23d647cb15c630eda1b726",
+        "matches": true,
+        "bytes": 36672
+      },
+      {
+        "source_member": "vendor/lib64/libQSEEComAPI.so",
+        "destination": "recovery/root/vendor/lib64/libQSEEComAPI.so",
+        "sha256": "604a84bab08798506d66c716d86e7857f3ea452225399ada4906a8d73d544d90",
+        "matches": true,
+        "bytes": 70568
+      },
+      {
+        "source_member": "vendor/lib64/libboot_control_qti.so",
+        "destination": "recovery/root/vendor/lib64/libboot_control_qti.so",
+        "sha256": "bc69873518db39748fe957e24d53172dea9559bfefd582971517d8ebce6ce781",
+        "matches": true,
+        "bytes": 188984
+      },
+      {
+        "source_member": "vendor/lib64/libconfigdb.so",
+        "destination": "recovery/root/vendor/lib64/libconfigdb.so",
+        "sha256": "6bd77240dcac1a1f980774b494dff6f1e5abc2ea212b42952767f54529f00651",
+        "matches": true,
+        "bytes": 24176
+      },
+      {
+        "source_member": "vendor/lib64/libdiag.so",
+        "destination": "recovery/root/vendor/lib64/libdiag.so",
+        "sha256": "cd8f1723e48e990d42c00808d363cdcb2c7f7c5e1cd21e05f48879a84881d4b4",
+        "matches": true,
+        "bytes": 318648
+      },
+      {
+        "source_member": "system/system/lib64/libdmabufheap.so",
+        "destination": "recovery/root/vendor/lib64/libdmabufheap.so",
+        "sha256": "19afd233b131aea286bb15c308ee5a75128591a11de9015950f6ef6216dcc811",
+        "matches": true,
+        "bytes": 90112
+      },
+      {
+        "source_member": "vendor/lib64/libdrmfs.so",
+        "destination": "recovery/root/vendor/lib64/libdrmfs.so",
+        "sha256": "bd5137ada6960540c7a0e627e3acc454da8ff93ef9c0b268f9c87801357ca997",
+        "matches": true,
+        "bytes": 53000
+      },
+      {
+        "source_member": "vendor/lib64/libdsi_netctrl.so",
+        "destination": "recovery/root/vendor/lib64/libdsi_netctrl.so",
+        "sha256": "d2e8c2b049f8542787a6d1b20a814b4eb613a9858114c7b5418a0af1d421587d",
+        "matches": true,
+        "bytes": 712152
+      },
+      {
+        "source_member": "vendor/lib64/libdsutils.so",
+        "destination": "recovery/root/vendor/lib64/libdsutils.so",
+        "sha256": "ef52c86a4bfc0c5821ddf0cd43c40e130340c227def7d4f38d5dd3e98383c7ef",
+        "matches": true,
+        "bytes": 120464
+      },
+      {
+        "source_member": "system/system/lib64/libgatekeeper.so",
+        "destination": "recovery/root/vendor/lib64/libgatekeeper.so",
+        "sha256": "42b4f7231512bdc887e390c9e2f7f7d6918497e99e1ab313ac36bc645341e0ec",
+        "matches": true,
+        "bytes": 32232
+      },
+      {
+        "source_member": "vendor/lib64/libidl.so",
+        "destination": "recovery/root/vendor/lib64/libidl.so",
+        "sha256": "e6907aa7444c22e12251e336e76742f776a897e298203e8ae3e58044f012ec5c",
+        "matches": true,
+        "bytes": 23280
+      },
+      {
+        "source_member": "system/system/lib64/libion.so",
+        "destination": "recovery/root/vendor/lib64/libion.so",
+        "sha256": "88684fe2450c4df325fd86872b06afac7f2f8ef504ffe9d25a9a12a94c04d175",
+        "matches": true,
+        "bytes": 18544
+      },
+      {
+        "source_member": "system/system/lib64/libjsoncpp.so",
+        "destination": "recovery/root/vendor/lib64/libjsoncpp.so",
+        "sha256": "e84e43278b73a4dfff7de998731b965751631ea6b7b771b07ace2dd22ac500f9",
+        "matches": true,
+        "bytes": 192424
+      },
+      {
+        "source_member": "vendor/lib64/libkeymaster_messages.so",
+        "destination": "recovery/root/vendor/lib64/libkeymaster_messages.so",
+        "sha256": "e8fa055d63562d6622981fad9354d32b8ddd8bb2be99aea74288b190a34cc22e",
+        "matches": true,
+        "bytes": 122144
+      },
+      {
+        "source_member": "vendor/lib64/libkeymasterdeviceutils.so",
+        "destination": "recovery/root/vendor/lib64/libkeymasterdeviceutils.so",
+        "sha256": "5e7a41ff0b6d5f81bbc6c65ac22a66a24dede61342f8e3ca19fc216b7cd1c1fa",
+        "matches": true,
+        "bytes": 36184
+      },
+      {
+        "source_member": "vendor/lib64/libkeymasterutils.so",
+        "destination": "recovery/root/vendor/lib64/libkeymasterutils.so",
+        "sha256": "e98b6812cd679d771c90d890dbc305d5f863bd4e6cf0ac201a03dc7b5fcad2ed",
+        "matches": true,
+        "bytes": 247496
+      },
+      {
+        "source_member": "vendor/lib64/libmdmdetect.so",
+        "destination": "recovery/root/vendor/lib64/libmdmdetect.so",
+        "sha256": "e6920deb78ef0b6f646256bb26b931571c66925bdf547ec74ef2cc44041ab719",
+        "matches": true,
+        "bytes": 23744
+      },
+      {
+        "source_member": "vendor/lib64/libminkdescriptor.so",
+        "destination": "recovery/root/vendor/lib64/libminkdescriptor.so",
+        "sha256": "63fbf640aaad9a234f8cd45e2c5799b3a5768aa369437e2d0a3ad154791cbc1f",
+        "matches": true,
+        "bytes": 54352
+      },
+      {
+        "source_member": "vendor/lib64/libminksocket_vendor.so",
+        "destination": "recovery/root/vendor/lib64/libminksocket_vendor.so",
+        "sha256": "47bf71091d695d644ef6f58accb90f171d91c7401d836c22d0f101c27e9c39ef",
+        "matches": true,
+        "bytes": 120816
+      },
+      {
+        "source_member": "system/system/lib64/libnetutils.so",
+        "destination": "recovery/root/vendor/lib64/libnetutils.so",
+        "sha256": "14dde5cd75db39fc93385647efe825e33bf8116fb9021b9c2105b11c64be4b77",
+        "matches": true,
+        "bytes": 44104
+      },
+      {
+        "source_member": "vendor/lib64/libnicm.so",
+        "destination": "recovery/root/vendor/lib64/libnicm.so",
+        "sha256": "255a57098b85c3269861b512ee3f0169d92d946be29fdafd2a14bce5cc6c2474",
+        "matches": true,
+        "bytes": 37264
+      },
+      {
+        "source_member": "vendor/lib64/libnicm_dsi.so",
+        "destination": "recovery/root/vendor/lib64/libnicm_dsi.so",
+        "sha256": "0a7fc02848471b5e1d6e73384ebfb50c8fcd0c881e866e2635cacb48c1989812",
+        "matches": true,
+        "bytes": 33824
+      },
+      {
+        "source_member": "vendor/lib64/libnicm_utils.so",
+        "destination": "recovery/root/vendor/lib64/libnicm_utils.so",
+        "sha256": "b536d68eb0712ef6feef99822b01b87cbb1533457a8f3229667a19f4f1e958a5",
+        "matches": true,
+        "bytes": 246960
+      },
+      {
+        "source_member": "system/system/lib64/libpng.so",
+        "destination": "recovery/root/vendor/lib64/libpng.so",
+        "sha256": "9a4131bbb335f829ffbd4ac8c0a18330b5c4a45c0d20750035949084e7caddc2",
+        "matches": true,
+        "bytes": 244680
+      },
+      {
+        "source_member": "vendor/lib64/libqcbor.so",
+        "destination": "recovery/root/vendor/lib64/libqcbor.so",
+        "sha256": "fdd11081d6a6d028c9da4e0db20ada2fcd2b1cc4a660aa289e0eba6b5de04f71",
+        "matches": true,
+        "bytes": 28096
+      },
+      {
+        "source_member": "vendor/lib64/libqdi.so",
+        "destination": "recovery/root/vendor/lib64/libqdi.so",
+        "sha256": "bf1a28b02cd83f7c104dcc002d072e73efd8b02f691d9509d2fce2ddc4d1d7e6",
+        "matches": true,
+        "bytes": 186696
+      },
+      {
+        "source_member": "vendor/lib64/libqmi.so",
+        "destination": "recovery/root/vendor/lib64/libqmi.so",
+        "sha256": "e44a52de65737665a994d393d4727d6b73544ee1a34ca8f011cf5fd58db75363",
+        "matches": true,
+        "bytes": 319864
+      },
+      {
+        "source_member": "vendor/lib64/libqmi_cci.so",
+        "destination": "recovery/root/vendor/lib64/libqmi_cci.so",
+        "sha256": "a8eceb0da91056d8cbd76c8bb5c76d3d8e6e94ebdb1c706953740d6ce6eabe42",
+        "matches": true,
+        "bytes": 62288
+      },
+      {
+        "source_member": "vendor/lib64/libqmi_client_helper.so",
+        "destination": "recovery/root/vendor/lib64/libqmi_client_helper.so",
+        "sha256": "68b6f50bc680982b6f20770d996df8791955b499a9b7ef00ddd6fea2d3186661",
+        "matches": true,
+        "bytes": 25808
+      },
+      {
+        "source_member": "vendor/lib64/libqmi_client_qmux.so",
+        "destination": "recovery/root/vendor/lib64/libqmi_client_qmux.so",
+        "sha256": "0fd7523caeb98fce9b2ea45b648d7578c9c4c2b033015b629d9dedee1d916fc7",
+        "matches": true,
+        "bytes": 51728
+      },
+      {
+        "source_member": "vendor/lib64/libqmi_common_so.so",
+        "destination": "recovery/root/vendor/lib64/libqmi_common_so.so",
+        "sha256": "ca599505ab61e0e07373e3d3ddfc698df9b621bae2399f63c8b693240f3b0993",
+        "matches": true,
+        "bytes": 15056
+      },
+      {
+        "source_member": "vendor/lib64/libqmi_csi.so",
+        "destination": "recovery/root/vendor/lib64/libqmi_csi.so",
+        "sha256": "e4ccfa37e442d0eb1e76abf789aeaa13f5fe8da7122051d9757aed37287cda02",
+        "matches": true,
+        "bytes": 45528
+      },
+      {
+        "source_member": "vendor/lib64/libqmi_encdec.so",
+        "destination": "recovery/root/vendor/lib64/libqmi_encdec.so",
+        "sha256": "097d6686f8be476b2939e5556c6656cd41d19a3711440d259dfb31b7fc67b649",
+        "matches": true,
+        "bytes": 23360
+      },
+      {
+        "source_member": "vendor/lib64/libqmiservices.so",
+        "destination": "recovery/root/vendor/lib64/libqmiservices.so",
+        "sha256": "94fd6ff2a6314cdf26b4ba252f072c2add007df6135e0a50466f1402a6865932",
+        "matches": true,
+        "bytes": 172208
+      },
+      {
+        "source_member": "vendor/lib64/libqrtr.so",
+        "destination": "recovery/root/vendor/lib64/libqrtr.so",
+        "sha256": "1f704670f47c197725c77535d4967aaa05e3a85f3a9e4b68c5ac702eee0d2c8b",
+        "matches": true,
+        "bytes": 23792
+      },
+      {
+        "source_member": "vendor/lib64/libqtikeymint.so",
+        "destination": "recovery/root/vendor/lib64/libqtikeymint.so",
+        "sha256": "0bb2b6a3cf98a980f11e3b735b387b6d31f0561bc27a0080f0a31d455de04b60",
+        "matches": true,
+        "bytes": 296136
+      },
+      {
+        "source_member": "vendor/lib64/librecovery_updater.so",
+        "destination": "recovery/root/vendor/lib64/librecovery_updater.so",
+        "sha256": "924aa1806d544559723a51be5128af38fe2310bb7c6e9927ba17285b2bb0672b",
+        "matches": true,
+        "bytes": 78200
+      },
+      {
+        "source_member": "vendor/lib64/libsoc_helper.so",
+        "destination": "recovery/root/vendor/lib64/libsoc_helper.so",
+        "sha256": "0126a79033c38d5ef99bf0c7ea1d6fd41ac15db1a6eeb34f11453c384295469e",
+        "matches": true,
+        "bytes": 14824
+      },
+      {
+        "source_member": "vendor/lib64/libvmmem.so",
+        "destination": "recovery/root/vendor/lib64/libvmmem.so",
+        "sha256": "3112ecaa20139417703486041eeab17ccb82a00a4b23260cfe6e269a3ebd92b1",
+        "matches": true,
+        "bytes": 40832
+      },
+      {
+        "source_member": "vendor/lib64/libxml.so",
+        "destination": "recovery/root/vendor/lib64/libxml.so",
+        "sha256": "0cf2ef9fea0dcfafbb067c1e06040c0ebf4e7afda9e6d33ae5449de0351ef10d",
+        "matches": true,
+        "bytes": 50752
+      }
+    ]
+  },
+  "stock_kernel": {
+    "source": "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/boot.img",
+    "source_sha256": "2bdafd021b94da3f27da14ee4a2815493222ebffd6b92cee913fdc07c2094a7d",
+    "Image_sha256": "791fb1f55b765e3644329d7fd9f4193c8a5e99d2924db61d42bbc9e1cb07de41",
+    "Image_bytes": 35695104,
+    "embedded_config_sha256": "46108facbb8eee9c4e721243cf8687ffb97d7dcde49aae08cf49071baeebb661",
+    "linux_version_strings": [
+      "Linux version 6.1.141-android14-11-o-g41d58e50fc53 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Wed Jul 29 08:14:47 UTC 2026",
+      "Linux version 6.1.141-android14-11-o-g41d58e50fc53 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Wed Jul 29 08:14:47 UTC 2026"
+    ],
+    "selected_config": {
+      "CONFIG_F2FS_FS": "CONFIG_F2FS_FS=y",
+      "CONFIG_EROFS_FS": "CONFIG_EROFS_FS=y",
+      "CONFIG_EXT4_FS": "CONFIG_EXT4_FS=y",
+      "CONFIG_DM_CRYPT": "CONFIG_DM_CRYPT=y",
+      "CONFIG_DM_DEFAULT_KEY": "CONFIG_DM_DEFAULT_KEY=y",
+      "CONFIG_FS_ENCRYPTION": "CONFIG_FS_ENCRYPTION=y",
+      "CONFIG_FS_ENCRYPTION_INLINE_CRYPT": "CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y",
+      "CONFIG_USB_CONFIGFS": "CONFIG_USB_CONFIGFS=y",
+      "CONFIG_USB_CONFIGFS_F_FS": "CONFIG_USB_CONFIGFS_F_FS=y",
+      "CONFIG_USB_F_FS": "CONFIG_USB_F_FS=y",
+      "CONFIG_USB_CONFIGFS_F_MTP": "not recorded",
+      "CONFIG_USB_F_MTP": "not recorded",
+      "CONFIG_MODVERSIONS": "CONFIG_MODVERSIONS=y",
+      "CONFIG_MODULE_SIG_FORCE": "# CONFIG_MODULE_SIG_FORCE is not set"
+    },
+    "mtp_config_lines": [],
+    "scope": "Only the exact stock firmware boot Image; no custom-kernel input"
+  },
+  "ELF_classifications": {
+    "regular_files": 824,
+    "symlinks": 2,
+    "elf_classifications": {
+      "android_userspace": 120,
+      "firmware_elf_not_android_userspace": 2,
+      "kernel_module": 487
+    }
+  },
+  "profiles": {
+    "orangefox": {
+      "userspace_elf_count": 82,
+      "missing_packaged_or_declared_source_libraries": [],
+      "source_built_interpreters_required": [
+        "/system/bin/linker64"
+      ],
+      "different_byte_soname_collisions": {},
+      "strong_symbol_and_version_resolution": "deferred until built runtime libraries are present"
+    },
+    "aera": {
+      "userspace_elf_count": 120,
+      "missing_packaged_or_declared_source_libraries": [],
+      "source_built_interpreters_required": [
+        "/system/bin/linker64"
+      ],
+      "different_byte_soname_collisions": {},
+      "strong_symbol_and_version_resolution": "deferred until built runtime libraries are present"
+    }
+  },
+  "source_integrity": {
+    "files_compared": 824,
+    "changed_files": [],
+    "reports_excluded": true
+  },
+  "limitations_zh": [
+    "没有编译最终 AERA 镜像或进行实机加载、HAL注册、解密测试。",
+    "模块间CRC比较不等于所有模块与原厂vmlinux的实际导出/CRC均已逐项验证。",
+    "传统mtp.gs0接线未确认有对应原厂驱动提供者；需核对实际ConfigFS和AERA用户态实现。",
+    "四类软依赖没有打包提供者，是否内建或该平台不需要仍待验证。",
+    "完整Wi-Fi等可选硬件功能尚未适配；不能把基础Recovery库存覆盖称为全机所有驱动齐全。",
+    "AERA完整源码不在本地；网络DNS失败，使用本树保存的固定源码摘录和本地接线测试。"
+  ],
+  "softdep_followup": {
+    "scope": "Stock firmware and fixed AERA source only",
+    "conclusion_zh": "四项是原厂遗留的无库存提供者软依赖；固定AERA加载路径容忍软依赖不存在，不构成仅凭缺文件即可确定的主模块加载阻断。现阶段保留原厂文件和metadata，无需按名称补模块；硬件probe仍需实际验证。",
+    "source_references": [
+      {
+        "repository": "AERA-Recovery/android_system_core",
+        "commit": "245ef44aed792314f45f58421a6c5c5fb7c06909",
+        "file": "libmodprobe/libmodprobe.cpp",
+        "url": "https://raw.githubusercontent.com/AERA-Recovery/android_system_core/245ef44aed792314f45f58421a6c5c5fb7c06909/libmodprobe/libmodprobe.cpp",
+        "lines": {
+          "softdep_parser": [
+            111,
+            141
+          ],
+          "config_callback_result_ignored": [
+            266,
+            280
+          ],
+          "hard_and_soft_dep_loading": [
+            385,
+            423
+          ],
+          "non_strict_missing_module_behavior": [
+            425,
+            453
+          ]
+        },
+        "checked_via": "web source read; no local source-file hash claimed"
+      },
+      {
+        "repository": "AERA-Recovery/android_bootable_recovery",
+        "commit": "1cabc50919d2587ba986f679f946f52963130fc1",
+        "file": "kernel_module_loader.cpp",
+        "url": "https://raw.githubusercontent.com/AERA-Recovery/android_bootable_recovery/1cabc50919d2587ba986f679f946f52963130fc1/kernel_module_loader.cpp",
+        "lines": [
+          407,
+          427
+        ],
+        "checked_via": "web source read; no local source-file hash claimed"
+      }
+    ],
+    "firmware_and_ELF_metadata": {
+      "scope": "Stock tree only; metadata read without target execution",
+      "source_images": {
+        "vendor_dlkm": {
+          "image": "/home/xiaochen/ace5-payload-analysis-20261122/fs-images/vendor_dlkm.img",
+          "bytes": 48721920,
+          "sha256": "09434e89000ce28bd05b8070bfe5d6370dacc1b87bd3515aef69f0f157a6216d",
+          "sha256_recomputed": true,
+          "module_root": "/lib/modules",
+          "inventory_module_count": 433,
+          "source_depmod_sha256": "c4831fe99250775b35c1be7b26b27af47f8bbc6c27721aa87bf6300087996b53"
+        },
+        "system_dlkm": {
+          "image": "/home/xiaochen/ace5-payload-analysis-20261122/fs-images/system_dlkm.img",
+          "bytes": 14544896,
+          "sha256": "c017299d356cca7391cf466e62b92a35c54793138f405e8fffd660e800278174",
+          "sha256_recomputed": true,
+          "module_root": "/lib/modules/6.1.141-android14-11-o-g41d58e50fc53",
+          "inventory_module_count": 60,
+          "source_depmod_sha256": "dd3b390a0597d3c2dd0c156bfaac26b4a8b23ff5b7d5104960e77b0e633f0a73"
+        }
+      },
+      "stock_dlkm_inventory_counts": {
+        "vendor_dlkm": 433,
+        "system_dlkm": 60
+      },
+      "missing_name_providers": {
+        "aw_haptic": {
+          "packaged_exact": false,
+          "other_stock_partitions": [],
+          "matching_aliases": []
+        },
+        "mtk_disp_notify": {
+          "packaged_exact": false,
+          "other_stock_partitions": [],
+          "matching_aliases": []
+        },
+        "phy-msm-snps-hs": {
+          "packaged_exact": false,
+          "other_stock_partitions": [],
+          "matching_aliases": []
+        },
+        "qcom_tlmm_vm_irqchip": {
+          "packaged_exact": false,
+          "other_stock_partitions": [],
+          "matching_aliases": []
+        }
+      },
+      "consumer_and_related_modules": {
+        "oplus_haptic.ko": {
+          "sha256": "39f29e75284280af544ee779a86e629579e8d91a472f7ccddd45201e223fe186",
+          "name": "oplus_haptic",
+          "depends": [
+            "haptic_feedback",
+            "boot_mode"
+          ],
+          "modinfo": {
+            "description": [
+              "Oplus Haptic Common Driver",
+              "AWINIC Haptic Driver",
+              "Haptic Driver V1.0.3.691"
+            ],
+            "license": [
+              "GPL v2",
+              "GPL v2",
+              "GPL v2"
+            ],
+            "softdep": [
+              "pre: aw_haptic"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "oplus_haptic"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "haptic_feedback,boot_mode"
+            ],
+            "alias": [
+              "i2c:aw_haptic"
+            ]
+          },
+          "of_aliases": [],
+          "imported_symbols": [
+            "__arch_copy_from_user",
+            "__arch_copy_to_user",
+            "__check_object_size",
+            "__const_udelay",
+            "__devm_regmap_init_i2c",
+            "__get_free_pages",
+            "__hrtimer_get_remaining",
+            "__kmalloc",
+            "__mutex_init",
+            "__stack_chk_fail",
+            "_printk",
+            "alt_cb_patch_nops",
+            "cancel_delayed_work_sync",
+            "cancel_work_sync",
+            "cpu_hwcaps",
+            "cpu_latency_qos_add_request",
+            "cpu_latency_qos_remove_request",
+            "default_llseek",
+            "delayed_work_timer_fn",
+            "devm_free_irq",
+            "devm_gpio_request_one",
+            "devm_kfree",
+            "devm_kmalloc",
+            "devm_led_classdev_register_ext",
+            "devm_led_classdev_unregister",
+            "devm_request_threaded_irq",
+            "disable_irq",
+            "enable_irq",
+            "fortify_panic",
+            "free_pages",
+            "get_boot_mode",
+            "gic_nonsecure_priorities",
+            "gpio_to_desc",
+            "gpiod_set_raw_value",
+            "gpiod_set_raw_value_cansleep",
+            "gpiod_to_irq",
+            "hrtimer_active",
+            "hrtimer_cancel",
+            "hrtimer_init",
+            "hrtimer_start_range_ns",
+            "i2c_del_driver",
+            "i2c_register_driver",
+            "i2c_transfer",
+            "i2c_transfer_buffer_flags",
+            "init_timer_key",
+            "jiffies_to_msecs",
+            "kfree",
+            "kimage_voffset",
+            "kmalloc_caches",
+            "kmalloc_large",
+            "kmalloc_trace",
+            "kstrtoint",
+            "kstrtou8",
+            "kstrtouint",
+            "ktime_get",
+            "ktime_get_coarse_real_ts64",
+            "memcpy",
+            "memset",
+            "memstart_addr",
+            "misc_deregister",
+            "misc_register",
+            "module_layout",
+            "module_put",
+            "msleep",
+            "mutex_lock",
+            "mutex_unlock",
+            "of_find_property",
+            "of_get_named_gpio_flags",
+            "of_property_count_elems_of_size",
+            "of_property_read_string",
+            "of_property_read_variable_u32_array",
+            "of_property_read_variable_u8_array",
+            "oplus_haptic_track_dev_err",
+            "oplus_haptic_track_fre_cail",
+            "oplus_haptic_track_mem_alloc_err",
+            "oplus_haptic_track_uvlo",
+            "power_supply_get_by_name",
+            "power_supply_get_property",
+            "proc_create_data",
+            "proc_mkdir",
+            "queue_delayed_work_on",
+            "queue_work_on",
+            "regcache_cache_bypass",
+            "regmap_bulk_read",
+            "regmap_bulk_write",
+            "regmap_exit",
+            "regmap_raw_read",
+            "regmap_raw_write",
+            "regmap_read",
+            "regmap_update_bits_base",
+            "regmap_write",
+            "release_firmware",
+            "remap_pfn_range",
+            "remove_proc_entry",
+            "request_firmware",
+            "request_firmware_nowait",
+            "simple_read_from_buffer",
+            "snprintf",
+            "sprintf",
+            "sscanf",
+            "strlen",
+            "strncmp",
+            "strnlen",
+            "sysfs_create_group",
+            "system_highpri_wq",
+            "system_unbound_wq",
+            "system_wq",
+            "timespec64_to_jiffies",
+            "try_module_get",
+            "usleep_range_state",
+            "vfree",
+            "vm_get_page_prot",
+            "vmalloc"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "oplus_bsp_uff_fp_driver.ko": {
+          "sha256": "dd602319c5b6bdba5281426de9f9481d2fb3d98e29a5a6a6edb4f936bea30bf8",
+          "name": "oplus_bsp_uff_fp_driver",
+          "depends": [
+            "panel_event_notifier",
+            "oplus_bsp_tp_notify",
+            "olc"
+          ],
+          "modinfo": {
+            "softdep": [
+              "pre:mtk_disp_notify"
+            ],
+            "description": [
+              "oplus fingerprint common driver"
+            ],
+            "license": [
+              "GPL v2"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "oplus_bsp_uff_fp_driver"
+            ],
+            "depends": [
+              "panel_event_notifier,oplus_bsp_tp_notify,olc"
+            ]
+          },
+          "of_aliases": [],
+          "imported_symbols": [
+            "__alloc_skb",
+            "__arch_copy_from_user",
+            "__arch_copy_to_user",
+            "__class_create",
+            "__const_udelay",
+            "__list_add_valid",
+            "__list_del_entry_valid",
+            "__netlink_kernel_create",
+            "__nlmsg_put",
+            "__of_parse_phandle_with_args",
+            "__platform_driver_register",
+            "__pm_relax",
+            "__register_chrdev",
+            "__stack_chk_fail",
+            "__unregister_chrdev",
+            "__wake_up",
+            "_printk",
+            "alt_cb_patch_nops",
+            "class_destroy",
+            "cpu_hwcaps",
+            "device_create",
+            "device_destroy",
+            "devm_gpio_request",
+            "devm_gpiod_put",
+            "disable_irq",
+            "enable_irq",
+            "finish_wait",
+            "free_irq",
+            "gic_nonsecure_priorities",
+            "gpio_free",
+            "gpio_to_desc",
+            "gpiod_direction_input",
+            "gpiod_direction_output_raw",
+            "gpiod_get_raw_value",
+            "gpiod_set_raw_value",
+            "gpiod_to_irq",
+            "init_net",
+            "init_wait_entry",
+            "input_allocate_device",
+            "input_event",
+            "input_free_device",
+            "input_register_device",
+            "input_set_capability",
+            "input_unregister_device",
+            "irq_set_irq_wake",
+            "jiffies_to_msecs",
+            "kfree_skb_reason",
+            "ktime_get_real_ts64",
+            "memcpy",
+            "memset",
+            "module_layout",
+            "msleep",
+            "mutex_lock",
+            "mutex_unlock",
+            "netlink_kernel_release",
+            "netlink_unicast",
+            "nonseekable_open",
+            "of_count_phandle_with_args",
+            "of_drm_find_panel",
+            "of_find_node_by_name",
+            "of_get_named_gpio_flags",
+            "of_get_next_available_child",
+            "of_property_count_elems_of_size",
+            "of_property_read_string",
+            "of_property_read_u32_index",
+            "of_property_read_variable_u32_array",
+            "olc_raise_exception",
+            "panel_event_notifier_register",
+            "panel_event_notifier_unregister",
+            "platform_driver_unregister",
+            "pm_wakeup_ws_event",
+            "power_supply_get_by_name",
+            "power_supply_get_property",
+            "power_supply_put",
+            "prepare_to_wait_event",
+            "proc_create",
+            "refcount_warn_saturate",
+            "regulator_count_voltages",
+            "regulator_disable",
+            "regulator_enable",
+            "regulator_get",
+            "regulator_is_enabled",
+            "regulator_put",
+            "regulator_set_load",
+            "regulator_set_voltage",
+            "request_threaded_irq",
+            "schedule",
+            "thermal_zone_get_temp",
+            "thermal_zone_get_zone_by_name",
+            "touchpanel_event_call_notifier",
+            "touchpanel_event_register_notifier",
+            "touchpanel_event_unregister_notifier",
+            "wakeup_source_add",
+            "wakeup_source_remove"
+          ],
+          "exported_symbols": [
+            "opticalfp_irq_handler_uff"
+          ],
+          "requested": true
+        },
+        "dwc3-msm.ko": {
+          "sha256": "c981fbde7fc6387c3690f0374eda6027e0a9703a52b217c461af9b6794348bf3",
+          "name": "dwc3_msm",
+          "depends": [
+            "qcom_ipc_logging",
+            "redriver",
+            "repeater",
+            "clk-qcom",
+            "wcd_usbss_i2c"
+          ],
+          "modinfo": {
+            "license": [
+              "GPL v2"
+            ],
+            "description": [
+              "DesignWare USB3 MSM Glue Layer"
+            ],
+            "softdep": [
+              "pre: phy-generic phy-msm-snps-hs phy-msm-ssusb-qmp eud"
+            ],
+            "parmtype": [
+              "ep_addr_rxdbg_mask:uint",
+              "ep_addr_txdbg_mask:uint"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "dwc3_msm"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "qcom_ipc_logging,redriver,repeater,clk-qcom,wcd_usbss_i2c"
+            ],
+            "alias": [
+              "of:N*T*Cqcom,dwc-usb3-msm",
+              "of:N*T*Cqcom,dwc-usb3-msmC*"
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cqcom,dwc-usb3-msm",
+            "of:N*T*Cqcom,dwc-usb3-msmC*"
+          ],
+          "imported_symbols": [
+            "__const_udelay",
+            "__devm_reset_control_get",
+            "__flush_workqueue",
+            "__kmalloc",
+            "__list_add_valid",
+            "__list_del_entry_valid",
+            "__memcpy_toio",
+            "__msecs_to_jiffies",
+            "__mutex_init",
+            "__of_parse_phandle_with_args",
+            "__platform_driver_register",
+            "__pm_runtime_disable",
+            "__pm_runtime_idle",
+            "__pm_runtime_resume",
+            "__pm_runtime_set_status",
+            "__pm_runtime_suspend",
+            "__pm_runtime_use_autosuspend",
+            "__stack_chk_fail",
+            "__warn_printk",
+            "_dev_err",
+            "_dev_info",
+            "_printk",
+            "_raw_spin_lock_irqsave",
+            "_raw_spin_unlock_irqrestore",
+            "alloc_workqueue",
+            "alt_cb_patch_nops",
+            "arm64_use_ng_mappings",
+            "cancel_delayed_work_sync",
+            "cancel_work_sync",
+            "clk_disable",
+            "clk_enable",
+            "clk_prepare",
+            "clk_round_rate",
+            "clk_set_rate",
+            "clk_unprepare",
+            "cpu_latency_qos_add_request",
+            "cpu_latency_qos_remove_request",
+            "cpu_latency_qos_update_request",
+            "debugfs_create_bool",
+            "debugfs_create_dir",
+            "debugfs_create_file",
+            "debugfs_create_u8",
+            "debugfs_create_x32",
+            "debugfs_remove",
+            "delayed_work_timer_fn",
+            "destroy_workqueue",
+            "dev_driver_string",
+            "dev_fwnode",
+            "device_set_wakeup_capable",
+            "device_wakeup_disable",
+            "device_wakeup_enable",
+            "devm_clk_get",
+            "devm_gpio_request_one",
+            "devm_ioremap",
+            "devm_kmalloc",
+            "devm_regulator_get",
+            "devm_regulator_get_optional",
+            "devm_request_threaded_irq",
+            "devm_usb_get_phy_by_node",
+            "disable_irq",
+            "disable_irq_nosync",
+            "dma_alloc_attrs",
+            "dma_free_attrs",
+            "dma_get_sgtable_attrs",
+            "dma_map_page_attrs",
+            "dma_map_resource",
+            "dma_set_coherent_mask",
+            "dma_set_mask",
+            "dma_unmap_page_attrs",
+            "enable_irq",
+            "extcon_get_edev_by_phandle",
+            "extcon_get_edev_name",
+            "extcon_get_property",
+            "extcon_get_state",
+            "extcon_register_notifier",
+            "flush_work",
+            "fortify_panic",
+            "gpio_to_desc",
+            "gpiod_get_raw_value",
+            "hrtimer_active",
+            "icc_put",
+            "icc_set_bw",
+            "init_timer_key",
+            "ioremap_prot",
+            "iounmap",
+            "ipc_log_context_create",
+            "ipc_log_context_destroy",
+            "ipc_log_string",
+            "irq_modify_status",
+            "irq_set_irq_type",
+            "irq_set_irq_wake",
+            "irq_set_irqchip_state",
+            "irq_to_desc",
+            "is_vmalloc_addr",
+            "jiffies",
+            "kfree",
+            "kmalloc_caches",
+            "kmalloc_trace",
+            "kobject_uevent",
+            "kstrtobool",
+            "ktime_get_mono_fast_ns",
+            "log_post_read_mmio",
+            "log_post_write_mmio",
+            "log_read_mmio",
+            "log_write_mmio",
+            "match_string",
+            "memcpy",
+            "memremap",
+            "memset",
+            "memunmap",
+            "module_layout",
+            "msleep",
+            "mutex_lock",
+            "mutex_unlock",
+            "of_count_phandle_with_args",
+            "of_device_is_available",
+            "of_find_compatible_node",
+            "of_find_device_by_node",
+            "of_find_property",
+            "of_get_named_gpio_flags",
+            "of_get_next_available_child",
+            "of_get_property",
+            "of_icc_get",
+            "of_iomap",
+            "of_irq_get",
+            "of_platform_depopulate",
+            "of_platform_populate",
+            "of_property_match_string",
+            "of_property_read_string",
+            "of_property_read_string_helper",
+            "of_property_read_variable_u32_array",
+            "param_ops_uint",
+            "platform_device_put",
+            "platform_driver_unregister",
+            "platform_get_irq_byname",
+            "platform_get_resource_byname",
+            "pm_relax",
+            "pm_runtime_allow",
+            "pm_runtime_barrier",
+            "pm_runtime_enable",
+            "pm_runtime_forbid",
+            "pm_runtime_set_autosuspend_delay",
+            "pm_stay_awake",
+            "pm_wakeup_dev_event",
+            "qcom_clk_set_flags",
+            "queue_delayed_work_on",
+            "queue_work_on",
+            "register_kretprobe",
+            "regulator_disable",
+            "regulator_enable",
+            "regulator_is_enabled",
+            "regulator_register_notifier",
+            "regulator_unregister_notifier",
+            "reset_control_assert",
+            "reset_control_deassert",
+            "sched_set_normal",
+            "scnprintf",
+            "seq_printf",
+            "seq_puts",
+            "seq_read",
+            "sg_free_table",
+            "sg_next",
+            "single_open",
+            "snprintf",
+            "strcmp",
+            "strlen",
+            "strnlen",
+            "strnstr",
+            "strscpy",
+            "sysfs_streq",
+            "system_wq",
+            "unregister_kretprobe",
+            "usb_decode_ctrl",
+            "usb_gadget_connect",
+            "usb_gadget_disconnect",
+            "usb_gadget_wakeup",
+            "usb_get_redriver_by_phandle",
+            "usb_get_repeater_by_phandle",
+            "usb_hcd_is_primary_hcd",
+            "usb_phy_set_charger_current",
+            "usb_put_redriver",
+            "usb_redriver_gadget_pullup_enter",
+            "usb_redriver_gadget_pullup_exit",
+            "usb_redriver_host_powercycle",
+            "usb_redriver_notify_connect",
+            "usb_redriver_notify_disconnect",
+            "usb_redriver_release_lanes",
+            "usb_register_notify",
+            "usb_role_switch_find_by_fwnode",
+            "usb_role_switch_get_drvdata",
+            "usb_role_switch_register",
+            "usb_role_switch_set_role",
+            "usb_role_switch_unregister",
+            "usb_speed_string",
+            "usb_unregister_notify",
+            "usleep_range_state",
+            "wcd_usbss_dpdm_switch_update",
+            "wcd_usbss_switch_update"
+          ],
+          "exported_symbols": [
+            "dwc3_msm_set_dp_mode",
+            "msm_data_fifo_config",
+            "msm_dwc3_reset_dbm_ep",
+            "msm_ep_clear_ops",
+            "msm_ep_config",
+            "msm_ep_set_mode",
+            "msm_ep_unconfig",
+            "msm_ep_update_ops",
+            "usb_gsi_ep_op"
+          ],
+          "requested": true
+        },
+        "pinctrl-pineapple.ko": {
+          "sha256": "8a9ea87a9dc55635b54d1a6e7a0ddebe099e55e48a3e862a78856397303fe199",
+          "name": "pinctrl_pineapple",
+          "depends": [
+            "pinctrl-msm"
+          ],
+          "modinfo": {
+            "description": [
+              "QTI pineapple pinctrl driver"
+            ],
+            "license": [
+              "GPL v2"
+            ],
+            "softdep": [
+              "pre: qcom_tlmm_vm_irqchip"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "pinctrl_pineapple"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "pinctrl-msm"
+            ],
+            "alias": [
+              "of:N*T*Cqcom,pineapple-pinctrl",
+              "of:N*T*Cqcom,pineapple-pinctrlC*",
+              "of:N*T*Cqcom,pineapple-vm-pinctrl",
+              "of:N*T*Cqcom,pineapple-vm-pinctrlC*"
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cqcom,pineapple-pinctrl",
+            "of:N*T*Cqcom,pineapple-pinctrlC*",
+            "of:N*T*Cqcom,pineapple-vm-pinctrl",
+            "of:N*T*Cqcom,pineapple-vm-pinctrlC*"
+          ],
+          "imported_symbols": [
+            "__platform_driver_register",
+            "module_layout",
+            "msm_pinctrl_probe",
+            "msm_pinctrl_remove",
+            "noirq_msm_pinctrl_dev_pm_ops",
+            "of_device_get_match_data",
+            "platform_driver_unregister"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "pinctrl-cliffs.ko": {
+          "sha256": "d70fd0664257d1e95b837e333ac9d1ba88c41a903c00d3f38ac1b3b683c219fc",
+          "name": "pinctrl_cliffs",
+          "depends": [
+            "pinctrl-msm"
+          ],
+          "modinfo": {
+            "description": [
+              "QTI cliffs pinctrl driver"
+            ],
+            "license": [
+              "GPL"
+            ],
+            "softdep": [
+              "pre: qcom_tlmm_vm_irqchip"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "pinctrl_cliffs"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "pinctrl-msm"
+            ],
+            "alias": [
+              "of:N*T*Cqcom,cliffs-pinctrl",
+              "of:N*T*Cqcom,cliffs-pinctrlC*",
+              "of:N*T*Cqcom,cliffs-vm-pinctrl",
+              "of:N*T*Cqcom,cliffs-vm-pinctrlC*"
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cqcom,cliffs-pinctrl",
+            "of:N*T*Cqcom,cliffs-pinctrlC*",
+            "of:N*T*Cqcom,cliffs-vm-pinctrl",
+            "of:N*T*Cqcom,cliffs-vm-pinctrlC*"
+          ],
+          "imported_symbols": [
+            "__platform_driver_register",
+            "module_layout",
+            "msm_pinctrl_probe",
+            "msm_pinctrl_remove",
+            "of_device_get_match_data",
+            "platform_driver_unregister"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "pinctrl-volcano.ko": {
+          "sha256": "615f0ccff0429164506b2b68fb18b199202178ff29c93dc44276d903d9df616e",
+          "name": "pinctrl_volcano",
+          "depends": [
+            "pinctrl-msm"
+          ],
+          "modinfo": {
+            "description": [
+              "QTI volcano pinctrl driver"
+            ],
+            "license": [
+              "GPL"
+            ],
+            "softdep": [
+              "pre: qcom_tlmm_vm_irqchip"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "pinctrl_volcano"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "pinctrl-msm"
+            ],
+            "alias": [
+              "of:N*T*Cqcom,volcano-pinctrl",
+              "of:N*T*Cqcom,volcano-pinctrlC*",
+              "of:N*T*Cqcom,volcano-vm-pinctrl",
+              "of:N*T*Cqcom,volcano-vm-pinctrlC*"
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cqcom,volcano-pinctrl",
+            "of:N*T*Cqcom,volcano-pinctrlC*",
+            "of:N*T*Cqcom,volcano-vm-pinctrl",
+            "of:N*T*Cqcom,volcano-vm-pinctrlC*"
+          ],
+          "imported_symbols": [
+            "__platform_driver_register",
+            "module_layout",
+            "msm_pinctrl_probe",
+            "msm_pinctrl_remove",
+            "of_device_get_match_data",
+            "platform_driver_unregister"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "haptic.ko": {
+          "sha256": "894ac230bcc05aefe054166b129c91bdfa91a081a54680cd2987bebd70716456",
+          "name": "haptic",
+          "depends": [
+            "haptic_feedback",
+            "boot_mode"
+          ],
+          "modinfo": {
+            "description": [
+              "AWINIC Haptic Driver"
+            ],
+            "license": [
+              "GPL v2"
+            ],
+            "softdep": [
+              "pre: aw8697"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "haptic"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "haptic_feedback,boot_mode"
+            ],
+            "alias": [
+              "i2c:haptic_hv"
+            ]
+          },
+          "of_aliases": [],
+          "imported_symbols": [
+            "__arch_copy_from_user",
+            "__arch_copy_to_user",
+            "__check_object_size",
+            "__const_udelay",
+            "__get_free_pages",
+            "__hrtimer_get_remaining",
+            "__kmalloc",
+            "__list_add_valid",
+            "__list_del_entry_valid",
+            "__mutex_init",
+            "__stack_chk_fail",
+            "_dev_info",
+            "_printk",
+            "alt_cb_patch_nops",
+            "cancel_delayed_work_sync",
+            "cancel_work_sync",
+            "cpu_hwcaps",
+            "cpu_latency_qos_add_request",
+            "cpu_latency_qos_remove_request",
+            "delayed_work_timer_fn",
+            "devm_free_irq",
+            "devm_gpio_request_one",
+            "devm_kfree",
+            "devm_kmalloc",
+            "devm_led_classdev_register_ext",
+            "devm_pinctrl_get",
+            "devm_request_threaded_irq",
+            "disable_irq",
+            "enable_irq",
+            "fortify_panic",
+            "free_pages",
+            "get_boot_mode",
+            "gic_nonsecure_priorities",
+            "gpio_to_desc",
+            "gpiod_set_raw_value_cansleep",
+            "gpiod_to_irq",
+            "hrtimer_active",
+            "hrtimer_cancel",
+            "hrtimer_init",
+            "hrtimer_start_range_ns",
+            "i2c_del_driver",
+            "i2c_register_driver",
+            "i2c_transfer",
+            "i2c_transfer_buffer_flags",
+            "init_timer_key",
+            "jiffies_to_msecs",
+            "kfree",
+            "kimage_voffset",
+            "kmalloc_caches",
+            "kmalloc_large",
+            "kmalloc_trace",
+            "kstrtoint",
+            "kstrtou8",
+            "kstrtouint",
+            "ktime_get",
+            "ktime_get_coarse_real_ts64",
+            "memcpy",
+            "memset",
+            "memstart_addr",
+            "misc_deregister",
+            "misc_register",
+            "module_layout",
+            "module_put",
+            "msleep",
+            "mutex_lock",
+            "mutex_unlock",
+            "noop_llseek",
+            "of_find_property",
+            "of_get_named_gpio_flags",
+            "of_property_read_variable_u32_array",
+            "of_property_read_variable_u8_array",
+            "oplus_haptic_track_dev_err",
+            "oplus_haptic_track_fre_cail",
+            "oplus_haptic_track_mem_alloc_err",
+            "oplus_haptic_track_uvlo",
+            "pinctrl_lookup_state",
+            "pinctrl_select_state",
+            "power_supply_get_by_name",
+            "power_supply_get_property",
+            "proc_create_data",
+            "proc_mkdir",
+            "queue_delayed_work_on",
+            "queue_work_on",
+            "release_firmware",
+            "remap_pfn_range",
+            "remove_proc_entry",
+            "request_firmware",
+            "request_firmware_nowait",
+            "simple_read_from_buffer",
+            "snprintf",
+            "sprintf",
+            "sscanf",
+            "strlen",
+            "strnlen",
+            "sysfs_create_group",
+            "system_highpri_wq",
+            "system_unbound_wq",
+            "system_wq",
+            "timespec64_to_jiffies",
+            "try_module_get",
+            "usleep_range_state",
+            "vfree",
+            "vm_get_page_prot",
+            "vmalloc"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "aw8697.ko": {
+          "sha256": "56541d26fccb65936ca8f4f22d3c1de24a153479abd2335e38dde797244f8818",
+          "name": "aw8697",
+          "depends": [],
+          "modinfo": {
+            "description": [
+              "AW8697 Haptic Driver"
+            ],
+            "license": [
+              "GPL v2"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "aw8697"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              ""
+            ],
+            "alias": [
+              "i2c:aw8697_haptic"
+            ]
+          },
+          "of_aliases": [],
+          "imported_symbols": [
+            "__arch_copy_from_user",
+            "__arch_copy_to_user",
+            "__check_object_size",
+            "__const_udelay",
+            "__get_free_pages",
+            "__hrtimer_get_remaining",
+            "__kmalloc",
+            "__list_add_valid",
+            "__list_del_entry_valid",
+            "__msecs_to_jiffies",
+            "__mutex_init",
+            "__stack_chk_fail",
+            "_dev_err",
+            "_dev_info",
+            "_printk",
+            "alt_cb_patch_nops",
+            "cancel_delayed_work",
+            "cancel_work_sync",
+            "cpu_hwcaps",
+            "cpu_latency_qos_add_request",
+            "cpu_latency_qos_remove_request",
+            "delayed_work_timer_fn",
+            "devm_free_irq",
+            "devm_gpio_request_one",
+            "devm_kfree",
+            "devm_kmalloc",
+            "devm_led_classdev_register_ext",
+            "devm_request_threaded_irq",
+            "fortify_panic",
+            "free_pages",
+            "gic_nonsecure_priorities",
+            "gpio_to_desc",
+            "gpiod_set_raw_value_cansleep",
+            "gpiod_to_irq",
+            "hrtimer_active",
+            "hrtimer_cancel",
+            "hrtimer_init",
+            "hrtimer_start_range_ns",
+            "i2c_del_driver",
+            "i2c_register_driver",
+            "i2c_smbus_read_byte_data",
+            "i2c_smbus_write_byte_data",
+            "i2c_transfer_buffer_flags",
+            "init_timer_key",
+            "kfree",
+            "kimage_voffset",
+            "kmalloc_caches",
+            "kmalloc_large",
+            "kmalloc_trace",
+            "kstrtouint",
+            "ktime_get",
+            "ktime_get_real_ts64",
+            "memcpy",
+            "memset",
+            "memstart_addr",
+            "misc_register",
+            "module_layout",
+            "module_put",
+            "msleep",
+            "mutex_lock",
+            "mutex_unlock",
+            "of_find_property",
+            "of_get_named_gpio_flags",
+            "of_property_read_variable_u32_array",
+            "of_property_read_variable_u8_array",
+            "proc_mkdir",
+            "queue_delayed_work_on",
+            "queue_work_on",
+            "release_firmware",
+            "remap_pfn_range",
+            "request_firmware",
+            "request_firmware_nowait",
+            "snprintf",
+            "sscanf",
+            "sysfs_create_group",
+            "sysfs_remove_group",
+            "system_highpri_wq",
+            "system_unbound_wq",
+            "system_wq",
+            "try_module_get",
+            "usleep_range_state",
+            "vfree",
+            "vm_get_page_prot",
+            "vmalloc"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "phy-msm-snps-eusb2.ko": {
+          "sha256": "48993ec9b7ae5623229b8adec9be2a04d8b759de456ab2418092e0bb0ca04c62",
+          "name": "phy_msm_snps_eusb2",
+          "depends": [
+            "repeater",
+            "qcom-scm"
+          ],
+          "modinfo": {
+            "description": [
+              "MSM USB eUSB2 PHY driver"
+            ],
+            "license": [
+              "GPL v2"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "phy_msm_snps_eusb2"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "repeater,qcom-scm"
+            ],
+            "alias": [
+              "of:N*T*Cqcom,usb-snps-eusb2-phy",
+              "of:N*T*Cqcom,usb-snps-eusb2-phyC*"
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cqcom,usb-snps-eusb2-phy",
+            "of:N*T*Cqcom,usb-snps-eusb2-phyC*"
+          ],
+          "imported_symbols": [
+            "__arch_copy_from_user",
+            "__check_object_size",
+            "__const_udelay",
+            "__devm_reset_control_get",
+            "__platform_driver_register",
+            "__stack_chk_fail",
+            "_dev_err",
+            "_dev_info",
+            "_printk",
+            "alt_cb_patch_nops",
+            "clk_disable",
+            "clk_enable",
+            "clk_get_rate",
+            "clk_prepare",
+            "clk_unprepare",
+            "cpu_hwcaps",
+            "debugfs_create_dir",
+            "debugfs_create_file",
+            "debugfs_create_x8",
+            "debugfs_remove",
+            "devm_clk_get",
+            "devm_clk_get_optional",
+            "devm_ioremap_resource",
+            "devm_kmalloc",
+            "devm_regulator_get",
+            "devm_usb_get_repeater_by_phandle",
+            "flush_work",
+            "gic_nonsecure_priorities",
+            "kstrtou16",
+            "kstrtou8",
+            "ktime_get",
+            "log_post_read_mmio",
+            "log_post_write_mmio",
+            "log_read_mmio",
+            "log_write_mmio",
+            "module_layout",
+            "of_property_count_elems_of_size",
+            "of_property_read_variable_u32_array",
+            "platform_driver_unregister",
+            "platform_get_resource_byname",
+            "power_supply_get_by_name",
+            "power_supply_put",
+            "power_supply_set_property",
+            "qcom_scm_io_writel",
+            "queue_work_on",
+            "regulator_disable",
+            "regulator_enable",
+            "regulator_set_load",
+            "regulator_set_voltage",
+            "reset_control_assert",
+            "reset_control_deassert",
+            "single_open",
+            "single_release",
+            "strcmp",
+            "strsep",
+            "system_wq",
+            "usb_add_phy_dev",
+            "usb_remove_phy",
+            "usleep_range_state"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "phy-msm-ssusb-qmp.ko": {
+          "sha256": "0ade930bb685d2ab760e4c9c5999fbd60facffef03d8f46bc1d47651e15fe10e",
+          "name": "phy_msm_ssusb_qmp",
+          "depends": [],
+          "modinfo": {
+            "description": [
+              "MSM USB SS QMP PHY driver"
+            ],
+            "license": [
+              "GPL v2"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "phy_msm_ssusb_qmp"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              ""
+            ],
+            "alias": [
+              "of:N*T*Cqcom,usb-ssphy-qmp",
+              "of:N*T*Cqcom,usb-ssphy-qmpC*",
+              "of:N*T*Cqcom,usb-ssphy-qmp-v1",
+              "of:N*T*Cqcom,usb-ssphy-qmp-v1C*",
+              "of:N*T*Cqcom,usb-ssphy-qmp-v2",
+              "of:N*T*Cqcom,usb-ssphy-qmp-v2C*",
+              "of:N*T*Cqcom,usb-ssphy-qmp-dp-combo",
+              "of:N*T*Cqcom,usb-ssphy-qmp-dp-comboC*",
+              "of:N*T*Cqcom,usb-ssphy-qmp-usb3-or-dp",
+              "of:N*T*Cqcom,usb-ssphy-qmp-usb3-or-dpC*"
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cqcom,usb-ssphy-qmp",
+            "of:N*T*Cqcom,usb-ssphy-qmpC*",
+            "of:N*T*Cqcom,usb-ssphy-qmp-v1",
+            "of:N*T*Cqcom,usb-ssphy-qmp-v1C*",
+            "of:N*T*Cqcom,usb-ssphy-qmp-v2",
+            "of:N*T*Cqcom,usb-ssphy-qmp-v2C*",
+            "of:N*T*Cqcom,usb-ssphy-qmp-dp-combo",
+            "of:N*T*Cqcom,usb-ssphy-qmp-dp-comboC*",
+            "of:N*T*Cqcom,usb-ssphy-qmp-usb3-or-dp",
+            "of:N*T*Cqcom,usb-ssphy-qmp-usb3-or-dpC*"
+          ],
+          "imported_symbols": [
+            "__devm_reset_control_get",
+            "__platform_driver_register",
+            "__stack_chk_fail",
+            "_dev_err",
+            "_dev_info",
+            "atomic_notifier_call_chain",
+            "clk_disable",
+            "clk_enable",
+            "clk_prepare",
+            "clk_round_rate",
+            "clk_set_parent",
+            "clk_set_rate",
+            "clk_unprepare",
+            "devm_clk_get",
+            "devm_ioremap",
+            "devm_ioremap_resource",
+            "devm_kmalloc",
+            "devm_regulator_get",
+            "devm_regulator_get_optional",
+            "log_post_read_mmio",
+            "log_post_write_mmio",
+            "log_read_mmio",
+            "log_write_mmio",
+            "module_layout",
+            "of_device_is_compatible",
+            "of_find_property",
+            "of_get_property",
+            "of_property_match_string",
+            "of_property_read_variable_u32_array",
+            "platform_driver_unregister",
+            "platform_get_resource_byname",
+            "regulator_disable",
+            "regulator_enable",
+            "regulator_set_load",
+            "regulator_set_voltage",
+            "reset_control_assert",
+            "reset_control_deassert",
+            "usb_add_phy_dev",
+            "usb_remove_phy",
+            "usleep_range_state"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        },
+        "phy-generic.ko": {
+          "sha256": "bb85df40a000227dddb87c663c1f7e5eb2c48793a1f968f56ee5db037400ba9b",
+          "name": "phy_generic",
+          "depends": [],
+          "modinfo": {
+            "alias": [
+              "platform:usb_phy_generic",
+              "of:N*T*Cusb-nop-xceiv",
+              "of:N*T*Cusb-nop-xceivC*"
+            ],
+            "author": [
+              "Texas Instruments Inc"
+            ],
+            "description": [
+              "NOP USB Transceiver driver"
+            ],
+            "license": [
+              "GPL"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "phy_generic"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              ""
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cusb-nop-xceiv",
+            "of:N*T*Cusb-nop-xceivC*"
+          ],
+          "imported_symbols": [
+            "__platform_driver_register",
+            "__stack_chk_fail",
+            "_dev_err",
+            "atomic_notifier_call_chain",
+            "clk_disable",
+            "clk_enable",
+            "clk_prepare",
+            "clk_set_rate",
+            "clk_unprepare",
+            "dev_err_probe",
+            "devm_clk_get",
+            "devm_gpiod_get_optional",
+            "devm_kmalloc",
+            "devm_regulator_get",
+            "devm_regulator_get_exclusive",
+            "devm_request_threaded_irq",
+            "gpiod_direction_output",
+            "gpiod_get_value",
+            "gpiod_set_value_cansleep",
+            "gpiod_to_irq",
+            "module_layout",
+            "of_find_property",
+            "of_property_read_variable_u32_array",
+            "platform_device_register_full",
+            "platform_device_unregister",
+            "platform_driver_unregister",
+            "regulator_disable",
+            "regulator_enable",
+            "regulator_set_current_limit",
+            "usb_add_phy_dev",
+            "usb_remove_phy",
+            "usleep_range_state"
+          ],
+          "exported_symbols": [
+            "usb_gen_phy_init",
+            "usb_gen_phy_shutdown",
+            "usb_phy_gen_create_phy",
+            "usb_phy_generic_register",
+            "usb_phy_generic_unregister"
+          ],
+          "requested": true
+        },
+        "qcom-pdc.ko": {
+          "sha256": "b905e2a8c6a0215a44cfbae8f8157980e8c78c93ff47e6be41f1e2e4a44ad80a",
+          "name": "qcom_pdc",
+          "depends": [
+            "qcom_ipc_logging",
+            "qcom-scm"
+          ],
+          "modinfo": {
+            "description": [
+              "Qualcomm Technologies, Inc. Power Domain Controller"
+            ],
+            "license": [
+              "GPL v2"
+            ],
+            "vermagic": [
+              "6.1.141-android14-11-o-g5de16d278e6c SMP preempt mod_unload modversions aarch64"
+            ],
+            "name": [
+              "qcom_pdc"
+            ],
+            "intree": [
+              "Y"
+            ],
+            "scmversion": [
+              "g5de16d278e6c"
+            ],
+            "depends": [
+              "qcom_ipc_logging,qcom-scm"
+            ],
+            "alias": [
+              "of:N*T*Cqcom,pdc",
+              "of:N*T*Cqcom,pdcC*"
+            ]
+          },
+          "of_aliases": [
+            "of:N*T*Cqcom,pdc",
+            "of:N*T*Cqcom,pdcC*"
+          ],
+          "imported_symbols": [
+            "__kmalloc",
+            "__platform_driver_register",
+            "__stack_chk_fail",
+            "_printk",
+            "_raw_spin_lock_irqsave",
+            "_raw_spin_unlock_irqrestore",
+            "arm64_use_ng_mappings",
+            "ioremap_prot",
+            "iounmap",
+            "ipc_log_context_create",
+            "ipc_log_string",
+            "irq_chip_disable_parent",
+            "irq_chip_enable_parent",
+            "irq_chip_eoi_parent",
+            "irq_chip_get_parent_state",
+            "irq_chip_mask_parent",
+            "irq_chip_retrigger_hierarchy",
+            "irq_chip_set_affinity_parent",
+            "irq_chip_set_parent_state",
+            "irq_chip_set_type_parent",
+            "irq_chip_set_vcpu_affinity_parent",
+            "irq_chip_unmask_parent",
+            "irq_domain_alloc_irqs_parent",
+            "irq_domain_create_hierarchy",
+            "irq_domain_disconnect_hierarchy",
+            "irq_domain_free_irqs_common",
+            "irq_domain_set_hwirq_and_chip",
+            "irq_domain_translate_twocell",
+            "irq_domain_update_bus_token",
+            "irq_find_matching_fwspec",
+            "kfree",
+            "kmalloc_caches",
+            "kmalloc_trace",
+            "log_post_read_mmio",
+            "log_post_write_mmio",
+            "log_read_mmio",
+            "log_write_mmio",
+            "module_layout",
+            "of_address_to_resource",
+            "of_find_property",
+            "of_iomap",
+            "of_property_count_elems_of_size",
+            "of_property_read_u32_index",
+            "platform_irqchip_probe",
+            "qcom_scm_io_readl",
+            "qcom_scm_io_writel"
+          ],
+          "exported_symbols": [],
+          "requested": true
+        }
+      },
+      "selected_stock_config_lines": [
+        "# CONFIG_BT_MTKSDIO is not set",
+        "# CONFIG_BT_MTKUART is not set",
+        "# CONFIG_GNSS_MTK_SERIAL is not set",
+        "# CONFIG_MTK_T7XX is not set",
+        "# CONFIG_INPUT_REGULATOR_HAPTIC is not set",
+        "# CONFIG_INPUT_DA7280_HAPTICS is not set",
+        "# CONFIG_INPUT_DRV260X_HAPTICS is not set",
+        "# CONFIG_INPUT_DRV2665_HAPTICS is not set",
+        "# CONFIG_INPUT_DRV2667_HAPTICS is not set",
+        "# CONFIG_IR_MCEUSB is not set",
+        "# CONFIG_SND_SOC_MTK_BTCVSD is not set",
+        "CONFIG_USB_DWC3=y",
+        "# CONFIG_USB_DWC3_HOST is not set",
+        "# CONFIG_USB_DWC3_GADGET is not set",
+        "CONFIG_USB_DWC3_DUAL_ROLE=y",
+        "CONFIG_USB_DWC3_HAPS=y",
+        "CONFIG_USB_DWC3_OF_SIMPLE=y",
+        "CONFIG_USB_DWC3_QCOM=y",
+        "# CONFIG_MMC_MTK is not set",
+        "CONFIG_MTK_GZVM=m",
+        "# CONFIG_MTK_TIMER is not set",
+        "# CONFIG_QCOM_PDC is not set",
+        "# CONFIG_RESET_QCOM_PDC is not set",
+        "# CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2 is not set"
+      ],
+      "softdep_records": [
+        {
+          "line": 2,
+          "text": "softdep oplus_haptic pre: aw_haptic",
+          "accepted_by_pinned_AERA_parser_shape": true
+        },
+        {
+          "line": 3,
+          "text": "softdep pinctrl_pineapple pre: qcom_tlmm_vm_irqchip",
+          "accepted_by_pinned_AERA_parser_shape": true
+        },
+        {
+          "line": 5,
+          "text": "softdep oplus_bsp_uff_fp_driver pre:mtk_disp_notify",
+          "accepted_by_pinned_AERA_parser_shape": false
+        },
+        {
+          "line": 9,
+          "text": "softdep pinctrl_volcano pre: qcom_tlmm_vm_irqchip",
+          "accepted_by_pinned_AERA_parser_shape": true
+        },
+        {
+          "line": 17,
+          "text": "softdep dwc3_msm pre: phy-generic phy-msm-snps-hs phy-msm-ssusb-qmp eud",
+          "accepted_by_pinned_AERA_parser_shape": true
+        },
+        {
+          "line": 23,
+          "text": "softdep pinctrl_cliffs pre: qcom_tlmm_vm_irqchip",
+          "accepted_by_pinned_AERA_parser_shape": true
+        }
+      ]
+    },
+    "vendor_boot_base_DTB": {
+      "source": "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/vendor_boot.img",
+      "source_sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+      "dtb_sha256": "f0c650506dc0ab197dc2f48952d74ada305709bdfc62b7a3400758af44aea81a",
+      "dtb_bytes": 4018911,
+      "trees": [
+        {
+          "index": 0,
+          "offset": 0,
+          "bytes": 478025,
+          "model": [
+            "Qualcomm Technologies, Inc. Cliffs SoC"
+          ],
+          "root_compatible": [
+            "qcom,cliffs"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,cliffs-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 362
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1028
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 467
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 468
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@6E80000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1277
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "offset": 478025,
+          "bytes": 477656,
+          "model": [
+            "Qualcomm Technologies, Inc. Cliffs 7 SoC"
+          ],
+          "root_compatible": [
+            "qcom,cliffs"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,cliffs-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 362
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1028
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 467
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 468
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@6E80000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1277
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "offset": 955681,
+          "bytes": 523632,
+          "model": [
+            "Qualcomm Technologies, Inc. Pineapple v2 SoC"
+          ],
+          "root_compatible": [
+            "qcom,pineapple"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,pineapple-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 197
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1100
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 451
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 452
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@6E80000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1313
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "offset": 1479313,
+          "bytes": 593331,
+          "model": [
+            "Qualcomm Technologies, Inc. Pineapple SoC"
+          ],
+          "root_compatible": [
+            "qcom,pineapple"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,pineapple-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 197
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1100
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 451
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 452
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@6E80000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1491
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "offset": 2072644,
+          "bytes": 519646,
+          "model": [
+            "Qualcomm Technologies, Inc. PineappleP v2 SoC"
+          ],
+          "root_compatible": [
+            "qcom,pineapplep"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,pineapple-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 197
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1100
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 451
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 452
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@6E80000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1313
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "offset": 2592290,
+          "bytes": 589389,
+          "model": [
+            "Qualcomm Technologies, Inc. PineappleP SoC"
+          ],
+          "root_compatible": [
+            "qcom,pineapplep"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,pineapple-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 197
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1100
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 451
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 452
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@6E80000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1486
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "offset": 3181679,
+          "bytes": 418818,
+          "model": [
+            "Qualcomm Technologies, Inc. Volcano SoC"
+          ],
+          "root_compatible": [
+            "qcom,volcano"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,volcano-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 101
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 860
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 204
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 205
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@3440000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1194
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "offset": 3600497,
+          "bytes": 418414,
+          "model": [
+            "Qualcomm Technologies, Inc. Volcano6 SoC"
+          ],
+          "root_compatible": [
+            "qcom,volcano"
+          ],
+          "nodes": [
+            {
+              "path": "/soc/pinctrl@f000000",
+              "compatible": [
+                "qcom,volcano-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 101
+            },
+            {
+              "path": "/soc/tlmm-vm-mem-access",
+              "compatible": [
+                "qcom,tlmm-vm-mem-access"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/tlmm-vm-test",
+              "compatible": [
+                "qcom,tlmm-vm-test"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": null
+            },
+            {
+              "path": "/soc/ssusb@a600000",
+              "compatible": [
+                "qcom,dwc-usb3-msm"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 860
+            },
+            {
+              "path": "/soc/hsphy@88e3000",
+              "compatible": [
+                "qcom,usb-snps-eusb2-phy"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 204
+            },
+            {
+              "path": "/soc/ssphy@88e8000",
+              "compatible": [
+                "qcom,usb-ssphy-qmp-dp-combo"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 205
+            },
+            {
+              "path": "/soc/spf_core_platform/lpi_pinctrl@3440000",
+              "compatible": [
+                "qcom,lpi-pinctrl"
+              ],
+              "status": "okay",
+              "unavailable_ancestors_or_self": [],
+              "phandle": 1194
+            }
+          ]
+        }
+      ],
+      "limitation": "Unmerged vendor_boot base DTBs only; device-specific DTBO selection and the live tree were not observed"
+    },
+    "driver_inputs_preserved_sha256": {
+      "recovery/root/lib/modules/modules.softdep": "9b8dd21a9510fadfdf07da7d700f06d3c346528b50d50b0bb9d335496b17bb54",
+      "recovery/root/lib/modules/modules.alias": "91ca8da45df1ac75cfcf82a62311466f819474314a0590e437600d77f2412940",
+      "config/modules.mk": "bb4327c6cfa61fdeefa70a8dfa078369e73d66583dbff4decdf87ffe82070532"
+    },
+    "actions": {
+      "add_modules": false,
+      "edit_modules_softdep": false,
+      "edit_module_aliases": false,
+      "edit_load_requests": false,
+      "runtime_verified": false
+    },
+    "boundaries_zh": [
+      "未验证最终DTBO合并或设备实际选中的DTB。",
+      "软依赖失败不直接阻止加载器尝试主模块，不代表内核一定接受模块或设备probe一定成功。",
+      "eUSB2驱动已有匹配原厂DTB的依据，但不能把两个PHY驱动名称简单互相重命名。",
+      "原厂pre:mtk_disp_notify缺少空格；固定AERA解析器跳过该行，ParseCfg不因这次回调失败而中止；本次保留原厂字节。",
+      "此结论绑定已固定的AERA源码；改变加载器版本后需重新核对。"
+    ]
+  }
+}

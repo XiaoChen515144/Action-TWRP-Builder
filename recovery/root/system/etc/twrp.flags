@@ -1,0 +1,12 @@
+# TWRP v1 overrides for display/backup; no automatic format operation.
+/data f2fs /dev/block/bootdevice/by-name/userdata flags=display="Data";backup=1;userdataencryptbackup=1
+/metadata f2fs /dev/block/by-name/metadata flags=display="Metadata";backup=1
+/persist ext4 /dev/block/bootdevice/by-name/persist flags=display="Persist";fsflags="ro,noload"
+/boot emmc /dev/block/by-name/boot flags=display="boot";backup=1;slotselect
+/init_boot emmc /dev/block/by-name/init_boot flags=display="init_boot";backup=1;slotselect
+/vendor_boot emmc /dev/block/by-name/vendor_boot flags=display="vendor_boot";backup=1;slotselect
+/recovery emmc /dev/block/by-name/recovery flags=display="recovery";backup=1;slotselect
+/dtbo emmc /dev/block/by-name/dtbo flags=display="dtbo";backup=1;slotselect
+/vbmeta emmc /dev/block/by-name/vbmeta flags=display="vbmeta";backup=1;slotselect
+/vbmeta_system emmc /dev/block/by-name/vbmeta_system flags=display="vbmeta_system";backup=1;slotselect
+/vbmeta_vendor emmc /dev/block/by-name/vbmeta_vendor flags=display="vbmeta_vendor";backup=1;slotselect

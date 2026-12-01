@@ -1,176 +1,144 @@
-name: Recovery Build
+# Manual recovery builder, adapted for this tree from the approach used by:
+# https://github.com/azwhikaru/Action-TWRP-Builder
+name: AERA Recovery - OnePlus Ace 5
+run-name: AERA OP5D2BL1 · ${{ github.ref_name }} · ${{ inputs.build_jobs }} jobs
 
 on:
   workflow_dispatch:
     inputs:
-      MANIFEST_URL:
-        description: 'MANIFEST_URL (if want to use SSH keys, use git@github.com:XXXXX)'
+      build_jobs:
+        description: 编译并行数；默认 4，内存不足时选 2
+        type: choice
         required: true
-        default: 'https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp'
-      MANIFEST_BRANCH:
-        description: 'MANIFEST_BRANCH'
-        required: true
-        default: 'twrp-12.1'
-      DEVICE_TREE_URL:
-        description: 'DEVICE_TREE_URL'
-        required: true
-        default: 'https://github.com/TeamWin/android_device_asus_I003D'
-      DEVICE_TREE_BRANCH:
-        description: 'DEVICE_TREE_BRANCH'
-        required: true
-        default: 'android-12.1'
-      DEVICE_PATH:
-        description: 'DEVICE_PATH'
-        required: true
-        default: 'device/asus/I003D'
-      COMMON_TREE_URL:
-        description: 'COMMON_TREE_URL (if no common tree, leave blank)'
-        required: false
-      COMMON_PATH:
-        description: 'COMMON_PATH (if no common tree, leave blank)'
-        required: false
-      DEVICE_NAME:
-        description: 'DEVICE_NAME'
-        required: true
-        default: 'I003D'
-      MAKEFILE_NAME:
-        description: 'MAKEFILE_NAME'
-        required: true
-        default: 'twrp_I003D'
-      BUILD_TARGET:
-        description: 'BUILD_TARGET'
-        required: true
-        default: 'recovery'
+        default: '4'
+        options: ['2', '4', '8']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aera-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Keep this manifest and aera-source-pins.xml aligned with docs/SOURCES.md.
+  AERA_MANIFEST_REVISION: aabd43b2478f3e6dcd0330e7cd5839746c0bf9a7
+  DEVICE_TREE_DIR: ${{ github.workspace }}/device-tree
+  SOURCE_DIR: ${{ github.workspace }}/aera-source
+  LOG_DIR: ${{ github.workspace }}/build-logs
+  ARTIFACT_DIR: ${{ github.workspace }}/artifacts
+  BUILD_JOBS: ${{ inputs.build_jobs }}
 
 jobs:
   build:
-    if: github.event.repository.owner.id == github.event.sender.id
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
     steps:
-    - name: Display Run Parameters
-      run: |
-        echo "::group::User Environment Variables"
-        echo "Manifest URL: ${{ github.event.inputs.MANIFEST_URL }}"
-        echo "Manifest Branch: ${{ github.event.inputs.MANIFEST_BRANCH }}"
-        echo "Device Tree URL: ${{ github.event.inputs.DEVICE_TREE_URL }}"
-        echo "Device Tree Branch: ${{ github.event.inputs.DEVICE_TREE_BRANCH }}"
-        echo "Device Path: ${{ github.event.inputs.DEVICE_PATH }}"
-        echo "Device Name: ${{ github.event.inputs.DEVICE_NAME }}"
-        echo "Makefile Name: ${{ github.event.inputs.MAKEFILE_NAME }}"
-        echo "Build Target: ${{ github.event.inputs.BUILD_TARGET }}.img"
-        echo "::endgroup::"
+      - name: Checkout this stock-based device tree
+        uses: actions/checkout@v6
+        with:
+          path: device-tree
+          lfs: true
+          persist-credentials: false
 
-    # You might want to Checkout your repo first, but not mandatory
-    - name: Check Out
-      uses: actions/checkout@v4
+      - name: Record build inputs and run offline checks
+        run: |
+          mkdir -p "$LOG_DIR" "$ARTIFACT_DIR" /tmp/opencode
+          {
+            printf 'repository=%s\ncommit=%s\nref=%s\n' "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_REF"
+            printf 'manifest=%s\nlunch=twrp_OP5D2BL1-bp2a-eng\ntarget=recoveryimage\n' "$AERA_MANIFEST_REVISION"
+            printf 'build_jobs=%s\nfirmware=PKG110_16.0.10.500(CN01)\nstatus=Alpha-UNTESTED\n' "$BUILD_JOBS"
+            printf 'run=%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } | tee "$LOG_DIR/build-info.txt"
+          cd "$DEVICE_TREE_DIR"
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v 2>&1 | tee "$LOG_DIR/offline-tests.log"
 
-    # Cleanup The Actions Workspace Using Custom Composite Run Actions
-    - name: Cleanup
-      uses: rokibhasansagar/slimhub_actions@main
-      # That's it! Now use your normal steps
+      - name: Prepare runner disk, swap and build dependencies
+        timeout-minutes: 25
+        run: |
+          exec > >(tee "$LOG_DIR/runner.log") 2>&1
+          df -h
+          free -h
+          # This job uses a disposable GitHub-hosted Ubuntu runner.
+          sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          sudo apt-get update
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            bc bison build-essential ca-certificates cpio curl flex g++-multilib \
+            gcc-multilib git git-lfs gnupg gperf imagemagick lib32ncurses-dev \
+            lib32readline-dev lib32z1-dev libelf-dev liblz4-tool libncurses-dev \
+            libssl-dev libxml2-utils lzop openjdk-17-jdk pngcrush python3 \
+            python-is-python3 rsync schedtool squashfs-tools unzip x11proto-core-dev \
+            xsltproc zip zlib1g-dev
+          sudo apt-get clean
+          sudo fallocate -l 8G /mnt/aera-swapfile
+          sudo chmod 600 /mnt/aera-swapfile
+          sudo mkswap /mnt/aera-swapfile
+          sudo swapon /mnt/aera-swapfile
+          mkdir -p "$RUNNER_TEMP/aera-bin"
+          curl --fail --location --retry 3 https://storage.googleapis.com/git-repo-downloads/repo -o "$RUNNER_TEMP/aera-bin/repo"
+          chmod +x "$RUNNER_TEMP/aera-bin/repo"
+          echo "$RUNNER_TEMP/aera-bin" >> "$GITHUB_PATH"
+          git config --global user.name 'AERA CI'
+          git config --global user.email 'aera-ci@users.noreply.github.com'
+          df -h
+          free -h
 
-    - name: Prepare the environment
-      run: |
-        sudo apt update && sudo apt upgrade -y
-        DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
-            linux-modules-extra-$(uname -r) \
-            gperf gcc-multilib gcc-10-multilib g++-multilib g++-10-multilib \
-            libc6-dev lib32ncurses-dev x11proto-core-dev libx11-dev tree lib32z-dev libgl1-mesa-dev libxml2-utils \
-            xsltproc bc ccache lib32readline-dev lib32z1-dev liblz4-tool libncurses-dev libsdl1.2-dev \
-            build-essential libgtk-3-dev libglu1-mesa-dev freeglut3-dev git libxml2 lzop pngcrush schedtool squashfs-tools \
-            imagemagick libbz2-dev lzma ncftp qemu-user-static libstdc++-10-dev libncurses6 python3 tar
+      - name: Sync AERA Android 16 sources
+        timeout-minutes: 100
+        run: |
+          exec > >(tee "$LOG_DIR/sync.log") 2>&1
+          mkdir -p "$SOURCE_DIR"
+          cd "$SOURCE_DIR"
+          repo init -u https://github.com/AERA-Recovery/android_manifest.git \
+            -b "$AERA_MANIFEST_REVISION" --depth=1 --no-clone-bundle --no-tags
+          mkdir -p .repo/local_manifests
+          cp "$DEVICE_TREE_DIR/.github/aera-source-pins.xml" .repo/local_manifests/ace5-pins.xml
+          repo sync -c -j4 --no-clone-bundle --no-tags --fail-fast
+          repo manifest -r -o "$LOG_DIR/source-manifest.xml"
 
-    - name: Install OpenJDK
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'zulu'
-        java-version: '11'
+      - name: Install current device tree into sources
+        run: |
+          target="$SOURCE_DIR/device/oneplus/OP5D2BL1"
+          test ! -e "$target"
+          mkdir -p "$target"
+          rsync -a --exclude='/.git' --exclude='/.github' "$DEVICE_TREE_DIR/" "$target/"
+          test -f "$target/AndroidProducts.mk"
+          test -f "$SOURCE_DIR/bootable/recovery/aera_config.mk"
 
-    - name: Setup SSH Keys
-      if: ${{ startsWith(github.event.inputs.MANIFEST_URL, 'git@github.com') || 
-          startsWith(github.event.inputs.DEVICE_TREE_URL, 'git@github.com') ||
-          startsWith(github.event.inputs.COMMON_TREE_URL, 'git@github.com') }}
-      uses: webfactory/ssh-agent@v0.9.0
-      with:
-          ssh-private-key: |
-            ${{ secrets.SSH_PRIVATE_KEY }}
+      - name: Build and check recovery image
+        timeout-minutes: 220
+        run: bash "$DEVICE_TREE_DIR/.github/scripts/build-aera.sh"
 
-    - name: Install repo
-      run: |
-        mkdir ~/bin
-        curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
-        chmod a+x ~/bin/repo
-        sudo ln -sf ~/bin/repo /usr/bin/repo
+      - name: Upload recovery image and checksums
+        uses: actions/upload-artifact@v6
+        with:
+          name: AERA-OP5D2BL1-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ env.ARTIFACT_DIR }}/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
 
-    - name: Initialize repo
-      run: |
-        mkdir workspace
-        cd workspace
-        echo "workspace-folder=$(pwd)" >> $GITHUB_OUTPUT
-        git config --global user.name "Nico170420"
-        git config --global user.email "b170420nc@gmail.com"
-        repo init --depth=1 -u ${{ github.event.inputs.MANIFEST_URL }} -b ${{ github.event.inputs.MANIFEST_BRANCH }}
-      id: pwd
+      - name: Collect available failure diagnostics
+        if: always()
+        run: |
+          mkdir -p "$LOG_DIR"
+          for name in error.log soong.log verbose.log.gz; do
+            if [[ -f "$SOURCE_DIR/out/$name" ]]; then
+              cp "$SOURCE_DIR/out/$name" "$LOG_DIR/$name"
+            fi
+          done
+          { df -h; free -h; } > "$LOG_DIR/final-resources.txt"
 
-    - name: Repo Sync
-      run: |
-        repo sync -j$(nproc --all) --force-sync
-      working-directory: workspace
-
-    - name: Clone device tree
-      run: |
-        git clone ${{ github.event.inputs.DEVICE_TREE_URL }} -b ${{ github.event.inputs.DEVICE_TREE_BRANCH }} ./${{ github.event.inputs.DEVICE_PATH }}
-      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
-
-    - name: Clone common tree
-      if: |
-        github.event.inputs.COMMON_TREE_URL != null
-        && github.event.inputs.COMMON_PATH != null
-      run: |
-        git clone ${{ github.event.inputs.COMMON_TREE_URL }} -b ${{ github.event.inputs.DEVICE_TREE_BRANCH }} ./${{ github.event.inputs.COMMON_PATH }}
-      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
-
-    - name: Check Build Tree
-      uses: haya14busa/action-cond@v1
-      id: buildtree
-      with:
-        cond: ${{ github.event.inputs.MANIFEST_BRANCH == 'twrp-11' || github.event.inputs.MANIFEST_BRANCH == 'twrp-12.1' }}
-        if_true: twrp
-        if_false: omni
-
-    - name: Sync Device Dependencies
-      run: |
-        bash ${GITHUB_WORKSPACE}/scripts/convert.sh ${{ github.event.inputs.DEVICE_PATH }}/${{ steps.buildtree.outputs.value }}.dependencies
-        repo sync -j$(nproc --all)
-      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
-      continue-on-error: true
-
-    - name: Set Swap Space
-      uses: pierotofy/set-swap-space@master
-      with:
-        swap-size-gb: 12
-
-    - name: Building recovery
-      run: |
-        source build/envsetup.sh
-        export ALLOW_MISSING_DEPENDENCIES=true
-        lunch ${{ github.event.inputs.MAKEFILE_NAME }}-eng && make clean && make ${{ github.event.inputs.BUILD_TARGET }}image -j$(nproc --all)
-      working-directory: ${{ steps.pwd.outputs.workspace-folder }}
-
-    - name: Upload to Release
-      uses: softprops/action-gh-release@v2
-      with:
-        files: | 
-          workspace/out/target/product/${{ github.event.inputs.DEVICE_NAME }}/${{ github.event.inputs.BUILD_TARGET }}.img
-          workspace/out/target/product/${{ github.event.inputs.DEVICE_NAME }}/*.zip
-          workspace/out/target/product/${{ github.event.inputs.DEVICE_NAME }}/*vendor*.img
-        name: ${{ github.event.inputs.DEVICE_NAME }}-${{ github.run_id }}
-        tag_name: ${{ github.run_id }}
-        body: |
-          Manifest: ${{ github.event.inputs.MANIFEST_BRANCH }}
-          Device: ${{ github.event.inputs.DEVICE_NAME }}
-          Target: ${{ github.event.inputs.BUILD_TARGET }}.img
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: AERA-OP5D2BL1-logs-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ env.LOG_DIR }}/
+          if-no-files-found: warn
+          retention-days: 7

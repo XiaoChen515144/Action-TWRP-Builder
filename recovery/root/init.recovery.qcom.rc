@@ -1,0 +1,38 @@
+# Ace 5 recovery integration, authored from this firmware's boot layout.
+# Stock service originals and their notices are retained in provenance/stock-configs.
+import /init.recovery.ace5.services.rc
+
+on early-init
+    # Allow the build-provided linker to resolve stock ODM/vendor dependencies.
+    export LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/vendor/lib64/hw:/odm/lib64:/odm/lib64/hw:/vendor/lib64/egl
+
+on init
+    write /sys/class/backlight/panel0-backlight/brightness 200
+    setprop sys.usb.configfs 1
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0755 root root
+    mkdir /vendor/firmware_mnt 0755 root root
+    start vendor.boot-qti
+
+on property:ro.boot.usbcontroller=*
+    setprop sys.usb.controller ${ro.boot.usbcontroller}
+    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode 2
+    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
+
+on fs
+    # Use the measured bootdevice name when supplied; no hard-coded disk index.
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+on property:twrp.modules.loaded=true
+    # The property means the loading stage ended, not that every module loaded.
+    start ace5-security-setup
+    start vendor.health-default
+    start vendor.oplus.vibrator
+
+on property:vendor.recovery.ace5.security_ready=1
+    start vendor.qseecomd
+    start vendor.ssgtzd
+    start vendor.keymint-qti
+    start vendor.gatekeeper_default
+    start vendor.secure_element
+    start vendor.weaver_nxp

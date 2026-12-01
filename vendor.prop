@@ -1,0 +1,20 @@
+# Device identity only; do not rewrite the user's installed ROM fingerprint.
+ro.hardware=qcom
+ro.product.vendor.brand=OnePlus
+ro.product.vendor.manufacturer=OnePlus
+ro.product.vendor.model=PKG110
+ro.product.vendor.device=OP5D2BL1
+ro.vndk.version=34
+
+# Preserve existing metadata keys if initialization cannot locate them.
+ro.crypto.metadata_init_delete_all_keys.enabled=false
+ro.hardware.keystore_desede=true
+
+# Recovery debugging is explicit. No networking daemon is enabled here.
+ro.debuggable=1
+persist.sys.usb.config=adb
+
+# Generic Android recovery gadget IDs; these are not asserted as OnePlus IDs.
+ro.recovery.usb.vid=18D1
+ro.recovery.usb.adb.pid=4EE7
+ro.recovery.usb.fastboot.pid=D00D

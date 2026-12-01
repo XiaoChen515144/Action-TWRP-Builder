@@ -1,0 +1,21 @@
+{
+  "review_date": "2026-11-29",
+  "scope": "Selected source revisions reviewed for tree integration; not a fully resolved build manifest",
+  "orangefox": {
+    "manifest": "64cf55fbad23f7b4677fc0b9ed6bc6e2e2cd8628",
+    "bootable/recovery": "e684b4be08c0e695e061562bbd9a856dee2904d7",
+    "system/core": "1e08a1374a2ebebd1ae828e44a53535f12c30258",
+    "system/vold": "953de9608eb78380b3c4e39e801c2bc0af7dbddc"
+  },
+  "aera": {
+    "manifest": "aabd43b2478f3e6dcd0330e7cd5839746c0bf9a7",
+    "bootable/recovery": "1cabc50919d2587ba986f679f946f52963130fc1",
+    "build/make": "ee2c190b1387f8db94c958ce0aea81773294688c",
+    "system/core": "245ef44aed792314f45f58421a6c5c5fb7c06909",
+    "vendor/recovery": "0a060cf8c9d07961f3c468adb913b2997e7a390a",
+    "vendor/twrp": "f2833af6d4bc986865979b2e7bd2da874bb9f0c1"
+  },
+  "build_performed": false,
+  "device_accessed": false,
+  "kernel_abi_verified": false
+}

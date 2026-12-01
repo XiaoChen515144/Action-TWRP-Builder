@@ -1,0 +1,264 @@
+{
+  "base_strict_verify": {
+    "action": "verified",
+    "source_sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+    "kernel_modules": 487,
+    "metadata_files": 6,
+    "module_directory_regular_files": 493,
+    "recovery_requests": 458,
+    "unique_recovery_requests": 457,
+    "generated_config_and_provenance": 3,
+    "archived_stock_metadata_files": 8,
+    "symlinks": 1,
+    "missing_before_run": 0,
+    "reference_inventory_cross_checked": true,
+    "modules_dep_missing_paths": [],
+    "absent_elf_dependencies_in_original_stock_pool": {
+      "libarc4": [
+        "mac80211.ko"
+      ],
+      "rfkill": [
+        "cfg80211.ko"
+      ]
+    },
+    "audited_transitions_before_run": 0,
+    "overlay_transformations": {
+      "audit_file": "provenance/extra-modules.json",
+      "audit_sha256": "9dffb55b8785fb34bf98918ac0ae796fd33711d91071b2c607d737d843b45ed0",
+      "stock_metadata_backup_directory": "provenance/stock-modules",
+      "original_484_modules_remain_exact": true,
+      "extra_modules": [
+        "libarc4.ko",
+        "msm_kgsl.ko",
+        "rfkill.ko"
+      ],
+      "changed_installed_metadata": [
+        "modules.dep"
+      ],
+      "installed_elf_hard_dependencies_missing": {},
+      "installed_depmod_paths_missing": [],
+      "cross_module_crc_comparisons": 82,
+      "cross_module_crc_mismatches": [],
+      "validation_policy": "Recompute transform from pinned images; --verify requires exact final bytes and every stock backup."
+    },
+    "abi_compatibility": "unverified"
+  },
+  "extra_strict_verify": {
+    "action": "verified",
+    "source_sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+    "kernel_modules": 487,
+    "metadata_files": 6,
+    "module_directory_regular_files": 493,
+    "recovery_requests": 458,
+    "unique_recovery_requests": 457,
+    "generated_config_and_provenance": 3,
+    "archived_stock_metadata_files": 8,
+    "symlinks": 1,
+    "missing_before_run": 0,
+    "reference_inventory_cross_checked": false,
+    "modules_dep_missing_paths": [],
+    "absent_elf_dependencies_in_original_stock_pool": {
+      "libarc4": [
+        "mac80211.ko"
+      ],
+      "rfkill": [
+        "cfg80211.ko"
+      ]
+    },
+    "audited_transitions_before_run": 0,
+    "overlay_transformations": {
+      "audit_file": "provenance/extra-modules.json",
+      "audit_sha256": "9dffb55b8785fb34bf98918ac0ae796fd33711d91071b2c607d737d843b45ed0",
+      "stock_metadata_backup_directory": "provenance/stock-modules",
+      "original_484_modules_remain_exact": true,
+      "extra_modules": [
+        "libarc4.ko",
+        "msm_kgsl.ko",
+        "rfkill.ko"
+      ],
+      "changed_installed_metadata": [
+        "modules.dep"
+      ],
+      "installed_elf_hard_dependencies_missing": {},
+      "installed_depmod_paths_missing": [],
+      "cross_module_crc_comparisons": 82,
+      "cross_module_crc_mismatches": [],
+      "validation_policy": "Recompute transform from pinned images; --verify requires exact final bytes and every stock backup."
+    },
+    "abi_compatibility": "unverified"
+  },
+  "base_dry_run": {
+    "action": "dry-run",
+    "source_sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+    "kernel_modules": 487,
+    "metadata_files": 6,
+    "module_directory_regular_files": 493,
+    "recovery_requests": 458,
+    "unique_recovery_requests": 457,
+    "generated_config_and_provenance": 3,
+    "archived_stock_metadata_files": 8,
+    "symlinks": 1,
+    "missing_before_run": 0,
+    "reference_inventory_cross_checked": false,
+    "modules_dep_missing_paths": [],
+    "absent_elf_dependencies_in_original_stock_pool": {
+      "libarc4": [
+        "mac80211.ko"
+      ],
+      "rfkill": [
+        "cfg80211.ko"
+      ]
+    },
+    "audited_transitions_before_run": 0,
+    "overlay_transformations": {
+      "audit_file": "provenance/extra-modules.json",
+      "audit_sha256": "9dffb55b8785fb34bf98918ac0ae796fd33711d91071b2c607d737d843b45ed0",
+      "stock_metadata_backup_directory": "provenance/stock-modules",
+      "original_484_modules_remain_exact": true,
+      "extra_modules": [
+        "libarc4.ko",
+        "msm_kgsl.ko",
+        "rfkill.ko"
+      ],
+      "changed_installed_metadata": [
+        "modules.dep"
+      ],
+      "installed_elf_hard_dependencies_missing": {},
+      "installed_depmod_paths_missing": [],
+      "cross_module_crc_comparisons": 82,
+      "cross_module_crc_mismatches": [],
+      "validation_policy": "Recompute transform from pinned images; --verify requires exact final bytes and every stock backup."
+    },
+    "abi_compatibility": "unverified"
+  },
+  "extra_dry_run": {
+    "action": "dry-run",
+    "source_sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+    "kernel_modules": 487,
+    "metadata_files": 6,
+    "module_directory_regular_files": 493,
+    "recovery_requests": 458,
+    "unique_recovery_requests": 457,
+    "generated_config_and_provenance": 3,
+    "archived_stock_metadata_files": 8,
+    "symlinks": 1,
+    "missing_before_run": 0,
+    "reference_inventory_cross_checked": false,
+    "modules_dep_missing_paths": [],
+    "absent_elf_dependencies_in_original_stock_pool": {
+      "libarc4": [
+        "mac80211.ko"
+      ],
+      "rfkill": [
+        "cfg80211.ko"
+      ]
+    },
+    "audited_transitions_before_run": 0,
+    "overlay_transformations": {
+      "audit_file": "provenance/extra-modules.json",
+      "audit_sha256": "9dffb55b8785fb34bf98918ac0ae796fd33711d91071b2c607d737d843b45ed0",
+      "stock_metadata_backup_directory": "provenance/stock-modules",
+      "original_484_modules_remain_exact": true,
+      "extra_modules": [
+        "libarc4.ko",
+        "msm_kgsl.ko",
+        "rfkill.ko"
+      ],
+      "changed_installed_metadata": [
+        "modules.dep"
+      ],
+      "installed_elf_hard_dependencies_missing": {},
+      "installed_depmod_paths_missing": [],
+      "cross_module_crc_comparisons": 82,
+      "cross_module_crc_mismatches": [],
+      "validation_policy": "Recompute transform from pinned images; --verify requires exact final bytes and every stock backup."
+    },
+    "abi_compatibility": "unverified"
+  },
+  "dry_runs_write_nothing": true,
+  "repeat_apply": {
+    "action": "extracted-and-verified",
+    "source_sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+    "kernel_modules": 487,
+    "metadata_files": 6,
+    "module_directory_regular_files": 493,
+    "recovery_requests": 458,
+    "unique_recovery_requests": 457,
+    "generated_config_and_provenance": 3,
+    "archived_stock_metadata_files": 8,
+    "symlinks": 1,
+    "missing_before_run": 0,
+    "reference_inventory_cross_checked": false,
+    "modules_dep_missing_paths": [],
+    "absent_elf_dependencies_in_original_stock_pool": {
+      "libarc4": [
+        "mac80211.ko"
+      ],
+      "rfkill": [
+        "cfg80211.ko"
+      ]
+    },
+    "audited_transitions_before_run": 0,
+    "overlay_transformations": {
+      "audit_file": "provenance/extra-modules.json",
+      "audit_sha256": "9dffb55b8785fb34bf98918ac0ae796fd33711d91071b2c607d737d843b45ed0",
+      "stock_metadata_backup_directory": "provenance/stock-modules",
+      "original_484_modules_remain_exact": true,
+      "extra_modules": [
+        "libarc4.ko",
+        "msm_kgsl.ko",
+        "rfkill.ko"
+      ],
+      "changed_installed_metadata": [
+        "modules.dep"
+      ],
+      "installed_elf_hard_dependencies_missing": {},
+      "installed_depmod_paths_missing": [],
+      "cross_module_crc_comparisons": 82,
+      "cross_module_crc_mismatches": [],
+      "validation_policy": "Recompute transform from pinned images; --verify requires exact final bytes and every stock backup."
+    },
+    "abi_compatibility": "unverified"
+  },
+  "repeat_apply_does_not_rewrite": true,
+  "original_484_module_bytes_exact_independent_decoder": true,
+  "six_stock_metadata_backups_exact": true,
+  "five_unmodified_installed_metadata_exact": true,
+  "only_three_selected_additions_all_0644": true,
+  "all_487_hard_dependency_providers_and_depmod_edges_present": true,
+  "hard_dependency_graph_acyclic": true,
+  "only_two_stock_dep_rows_changed_plus_three_new_rows": true,
+  "original_and_transformed_hashes_audited": true,
+  "all_eight_metadata_archives_match_recorded_hashes": true,
+  "make_458_requests_preserve_stock_sequence_then_kgsl": true,
+  "all_82_shipped_module_export_crc_comparisons_match": true,
+  "three_vermagic_variants_and_custom_kernel_crc_boundary_explicit": true,
+  "strict_verify_rejects_exact_original_instead_of_transformed_dep": true,
+  "apply_dryrun_recognize_only_exact_audited_predecessor": true,
+  "apply_rejects_unaudited_dep_difference": true,
+  "reject_wrong_existing_mode": true,
+  "reject_symlink_parent": true,
+  "reject_symlink_leaf": true,
+  "reject_hardlinked_existing_file": true,
+  "all_actual_files_and_script_targets_under_full_unicode_root": true,
+  "absolute_vendor_module_link_preserved": true,
+  "existing_main_config_module_include_resolves": true,
+  "preexisting_main_task_files_unchanged": true,
+  "summary": {
+    "status": "passed",
+    "module_count": 487,
+    "added_modules": [
+      "libarc4.ko",
+      "msm_kgsl.ko",
+      "rfkill.ko"
+    ],
+    "module_directory_regular_files": 493,
+    "stock_metadata_archives": 8,
+    "owned_regular_files": 506,
+    "missing_hard_dependencies": {},
+    "crc_comparisons": 82,
+    "crc_mismatches": [],
+    "custom_oki_abi": "unverified",
+    "temporary_directory": "/tmp/opencode/ace5-modules-extra-tests-8h3l4hg1"
+  }
+}

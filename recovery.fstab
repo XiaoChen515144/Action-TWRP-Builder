@@ -1,0 +1,31 @@
+# Derived from this exact stock recovery fstab; see provenance/firmware.json.
+# No automatic format/check/resize or first-stage mounting of ROM partitions.
+# source mount_point fs_type mount_flags fs_mgr_flags
+system /system_root erofs ro wait,slotselect,logical
+system_ext /system_ext erofs ro wait,slotselect,logical
+product /product erofs ro wait,slotselect,logical
+vendor /vendor erofs ro wait,slotselect,logical
+odm /odm erofs ro wait,slotselect,logical
+my_product /my_product erofs ro wait,slotselect,logical
+my_carrier /my_carrier erofs ro wait,slotselect,logical
+my_region /my_region erofs ro wait,slotselect,logical
+my_bigball /my_bigball erofs ro wait,slotselect,logical
+my_heytap /my_heytap erofs ro wait,slotselect,logical
+my_stock /my_stock erofs ro wait,slotselect,logical
+my_manifest /my_manifest erofs ro wait,slotselect,logical
+my_engineering /my_engineering erofs ro wait,slotselect,logical
+/dev/block/by-name/metadata /metadata f2fs noatime,nosuid,nodev,discard wait
+/dev/block/bootdevice/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,inlinecrypt,reserve_root=32768,resgid=1065,fsync_mode=nobarrier latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,metadata_encryption=aes-256-xts:wrappedkey_v0,quota,reservedsize=128M,sysfs_path=/sys/devices/platform/soc/1d84000.ufshc,checkpoint=fs
+vendor_dlkm /vendor_dlkm erofs ro wait,slotselect,logical
+system_dlkm /system_dlkm erofs ro wait,slotselect,logical
+/dev/block/bootdevice/by-name/persist /persist ext4 ro,noload wait
+/dev/block/bootdevice/by-name/modem /vendor/firmware_mnt vfat ro wait,slotselect
+/dev/block/by-name/boot /boot emmc defaults slotselect
+/dev/block/by-name/init_boot /init_boot emmc defaults slotselect
+/dev/block/by-name/vendor_boot /vendor_boot emmc defaults slotselect
+/dev/block/by-name/recovery /recovery emmc defaults slotselect
+/dev/block/by-name/dtbo /dtbo emmc defaults slotselect
+/dev/block/by-name/vbmeta /vbmeta emmc defaults slotselect
+/dev/block/by-name/vbmeta_system /vbmeta_system emmc defaults slotselect
+/dev/block/by-name/vbmeta_vendor /vbmeta_vendor emmc defaults slotselect
+/dev/block/by-name/misc /misc emmc defaults defaults

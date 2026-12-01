@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Audited AERA integration points from docs/SOURCES.md.
+     Other manifest projects still follow their upstream revisions/branches. -->
+<manifest>
+  <extend-project name="android_bootable_recovery" path="bootable/recovery" revision="1cabc50919d2587ba986f679f946f52963130fc1" upstream="refs/heads/aera-16.0" />
+  <extend-project name="android_build_make" path="build/make" revision="ee2c190b1387f8db94c958ce0aea81773294688c" upstream="refs/heads/aera-16.0" />
+  <extend-project name="android_system_core" path="system/core" revision="245ef44aed792314f45f58421a6c5c5fb7c06909" upstream="refs/heads/aera-16.0" />
+  <extend-project name="android_vendor_recovery" path="vendor/recovery" revision="0a060cf8c9d07961f3c468adb913b2997e7a390a" upstream="refs/heads/aera-16.0" />
+  <extend-project name="android_vendor_twrp" path="vendor/twrp" revision="f2833af6d4bc986865979b2e7bd2da874bb9f0c1" upstream="refs/heads/aera-16.0" />
+</manifest>

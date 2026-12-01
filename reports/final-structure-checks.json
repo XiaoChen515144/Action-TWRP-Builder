@@ -1,0 +1,31 @@
+{
+  "scope": "Static structure and source-file checks only; no target execution, init execution or mounts",
+  "checks": {
+    "python_tools_parse": true,
+    "xml_files_well_formed": 13,
+    "ten_common_services_disabled_until_explicit_start": true,
+    "nine_stock_service_programs_present_and_executable": true,
+    "explicit_init_imports_resolve_other_than_two_recorded_stock_ueventd_refs": true,
+    "logical_partition_entries": 15,
+    "automatic_fstab_format_check_resize_first_stage_flags_absent": true,
+    "security_setup_has_no_format_or_key_removal_commands": true,
+    "old_and_mistyped_tree_directories_absent": true,
+    "git_not_initialized": true,
+    "obsolete_aera_profile_absent": true
+  },
+  "inherited_missing_ueventd_imports": [
+    {
+      "rules": "recovery/root/ueventd.qcom.rc",
+      "target": "/vendor/etc/ueventd.qcom.userdebug.rc",
+      "provided": false,
+      "origin": "unchanged stock rules; absent in stock vendor/recovery/vendor_boot"
+    },
+    {
+      "rules": "recovery/root/vendor/etc/ueventd.rc",
+      "target": "/vendor/etc/ueventd.qcom.userdebug.rc",
+      "provided": false,
+      "origin": "unchanged stock rules; absent in stock vendor/recovery/vendor_boot"
+    }
+  ],
+  "ready_to_flash": false
+}

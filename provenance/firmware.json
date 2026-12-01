@@ -1,0 +1,258 @@
+{
+  "firmware": "PKG110_16.0.10.500(CN01)",
+  "artifacts": [
+    {
+      "partition": "boot",
+      "sha256": "2bdafd021b94da3f27da14ee4a2815493222ebffd6b92cee913fdc07c2094a7d",
+      "bytes": 201326592
+    },
+    {
+      "partition": "init_boot",
+      "sha256": "6858e235f7f4160c2f9d17c0a939c6c68bfce2f9b9a39a9b9ba91229bc4edf88",
+      "bytes": 8388608
+    },
+    {
+      "partition": "recovery",
+      "sha256": "773618278b2fc6f8d89465e2b3d80c008c377d94904717a1d469a9c336b8b0ee",
+      "bytes": 104857600
+    },
+    {
+      "partition": "vendor_boot",
+      "sha256": "123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19",
+      "bytes": 201326592
+    },
+    {
+      "partition": "dtbo",
+      "sha256": "3f97f05dc74a0a0bdbe7f85cb48fa37d0a78e214fdea75b731ee36eede138410",
+      "bytes": 25165824
+    }
+  ],
+  "stock_recovery_header": {
+    "header_version": 4,
+    "header_bytes": 1584,
+    "kernel_bytes": 0,
+    "ramdisk_bytes": 36285494,
+    "ramdisk_offset": 4096,
+    "os_version": "14.0.0",
+    "os_patch_month": "2026-08",
+    "cmdline": ""
+  },
+  "dynamic_partitions": {
+    "groups": [
+      {
+        "name": "qti_dynamic_partitions",
+        "size": 14574100480,
+        "partitions": [
+          "system",
+          "system_ext",
+          "vendor",
+          "product",
+          "my_product",
+          "odm",
+          "my_engineering",
+          "vendor_dlkm",
+          "system_dlkm",
+          "my_stock",
+          "my_heytap",
+          "my_carrier",
+          "my_region",
+          "my_bigball",
+          "my_manifest"
+        ]
+      }
+    ],
+    "snapshot_enabled": true,
+    "vabc_enabled": false,
+    "compression": "",
+    "cow_version": 2
+  },
+  "selected_ramdisk_files": [
+    {
+      "source_member": "system/etc/ueventd.rc",
+      "destination": "recovery/root/system/etc/ueventd.rc",
+      "source_sha256": "c3a81342e479402a49fce4e15676e8f729885b8def0f997978a4ff0c67589bfa",
+      "sha256": "0c013574f9e6f4a62447b7625ae9e78607531be00f8b1c51f6b9afc036b05b87",
+      "bytes": 4242
+    },
+    {
+      "source_member": "ueventd.qcom.rc",
+      "destination": "recovery/root/ueventd.qcom.rc",
+      "source_sha256": "46160754c43dbd2cc7bea1687833fb7e115c842b66952b5806573332f805dd6c",
+      "sha256": "46160754c43dbd2cc7bea1687833fb7e115c842b66952b5806573332f805dd6c",
+      "bytes": 34909
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/FW_S3910_BOE.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/FW_S3910_BOE.img",
+      "source_sha256": "c989224b378baccf51f4aff611a48f0146ed858a45f82ca349e1b20288c818f8",
+      "sha256": "c989224b378baccf51f4aff611a48f0146ed858a45f82ca349e1b20288c818f8",
+      "bytes": 196410
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/FW_S3910_BOE_FAE.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/FW_S3910_BOE_FAE.img",
+      "source_sha256": "7741f74884cb93ca3a55a6e28cec3eb2d3fab8ca9245d12e21c5497a13e64d5e",
+      "sha256": "7741f74884cb93ca3a55a6e28cec3eb2d3fab8ca9245d12e21c5497a13e64d5e",
+      "bytes": 196202
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/FW_S3910_BOE_HBP.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/FW_S3910_BOE_HBP.img",
+      "source_sha256": "16369bf7f6f5f80b806177c3cd574673b25b80928412f013570447c611c7a0e4",
+      "sha256": "16369bf7f6f5f80b806177c3cd574673b25b80928412f013570447c611c7a0e4",
+      "bytes": 196523
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/FW_S3910_BOE_HBP_FAE.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/FW_S3910_BOE_HBP_FAE.img",
+      "source_sha256": "833b983b02a540ad75d951f87ed44c666d61ba2e5177299387fc5511e65eb9cf",
+      "sha256": "833b983b02a540ad75d951f87ed44c666d61ba2e5177299387fc5511e65eb9cf",
+      "bytes": 196315
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/LIMIT_S3910_BOE.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/LIMIT_S3910_BOE.img",
+      "source_sha256": "6d9d1ff6cfd747f4a18dad4f835720a6a0335eb4642fdd579a61cbf4fcd1c6ee",
+      "sha256": "6d9d1ff6cfd747f4a18dad4f835720a6a0335eb4642fdd579a61cbf4fcd1c6ee",
+      "bytes": 17612
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/LIMIT_S3910_BOE_AGING.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/LIMIT_S3910_BOE_AGING.img",
+      "source_sha256": "30678527d3e79d7e13d282f91ceb6179c7f26b086d2e37dde9e6f97202bb4397",
+      "sha256": "30678527d3e79d7e13d282f91ceb6179c7f26b086d2e37dde9e6f97202bb4397",
+      "bytes": 17612
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/LIMIT_S3910_BOE_HBP.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/LIMIT_S3910_BOE_HBP.img",
+      "source_sha256": "ae822e09660a240705ade75fa2016009b63a5f5cccf20533f00544e9c34457d4",
+      "sha256": "ae822e09660a240705ade75fa2016009b63a5f5cccf20533f00544e9c34457d4",
+      "bytes": 17576
+    },
+    {
+      "source_member": "vendor/firmware/tp/23851/LIMIT_S3910_BOE_HBP_AGING.img",
+      "destination": "recovery/root/vendor/firmware/tp/23851/LIMIT_S3910_BOE_HBP_AGING.img",
+      "source_sha256": "871b98290602ff78189e0fbb198ed75273dce68c3130f13d668b19a55f817a65",
+      "sha256": "871b98290602ff78189e0fbb198ed75273dce68c3130f13d668b19a55f817a65",
+      "bytes": 17576
+    }
+  ],
+  "service_adaptations": [
+    {
+      "service": "vendor.secure_element",
+      "stock_rc": "provenance/stock-configs/odm/etc/init/android.hardware.secure_element-service.qti.rc",
+      "stock_sha256": "c04ab8d079373ba8157cfef7abface42223c6b17baed98bd9a214be87905f9e9",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.weaver_nxp",
+      "stock_rc": "provenance/stock-configs/odm/etc/init/android.hardware.weaver-service.nxp.rc",
+      "stock_sha256": "d3088bc6ca4988a63a53615af82fc51fe63b433c382531bec3a82a2d3cfb5b69",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.oplus.vibrator",
+      "stock_rc": "provenance/stock-configs/odm/etc/init/vibrator-default.rc",
+      "stock_sha256": "bf0366756c771cc6a8e3ca73af11f52f634a4ee7c2c14bb1dbfb472c8cf15a25",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.boot-qti",
+      "stock_rc": "provenance/stock-configs/vendor/etc/init/android.hardware.boot-service.qti.rc",
+      "stock_sha256": "6fc5cb92af56344cffebbe7c23a2b9f366e1ccb0e317e014bcb1e7a624aad446",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.gatekeeper_default",
+      "stock_rc": "provenance/stock-configs/vendor/etc/init/android.hardware.gatekeeper-service-qti.rc",
+      "stock_sha256": "6adc5db1c1636667d4aa4005ce0155eaea19ecc7d21fc250341ac7a4f6be8ab8",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.health-default",
+      "stock_rc": "provenance/stock-configs/vendor/etc/init/android.hardware.health-service.qti.rc",
+      "stock_sha256": "c0998af6c8969eb6de01324578faae5319a3fafdc409cc25445bf6f150abb934",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.keymint-qti",
+      "stock_rc": "provenance/stock-configs/vendor/etc/init/android.hardware.security.keymint-service-qti.rc",
+      "stock_sha256": "b9e599d625b4fe6573c02939dbebb1b4114762e56e898254632884d9f303b48f",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.qseecomd",
+      "stock_rc": "provenance/stock-configs/vendor/etc/init/qseecomd.rc",
+      "stock_sha256": "09a1eaa5077f1ab8833676d2fc352cd9730b763da9823caba8c882a3a1d05baa",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    },
+    {
+      "service": "vendor.ssgtzd",
+      "stock_rc": "provenance/stock-configs/vendor/etc/init/ssgtzd.rc",
+      "stock_sha256": "a47de1559b7b90ff173a1adf346beffd9d90ff45d98b0499312d5f084acc6e2e",
+      "changes": [
+        "manual start only; stock early on-actions omitted",
+        "recovery SELinux domain and root identity",
+        "explicit stock ODM/vendor library lookup",
+        "stock executable path retained"
+      ]
+    }
+  ],
+  "fstab_source_sha256": "ee6b5eb2c3bc23296ab5fc9cef8e6889fcd0ad1ad5028da19e443503bded987c",
+  "vendor_fstab_source_sha256": "f127025d12a19e47731a40f8c84ee09062884f70b77599cf22e273faa8639dd8",
+  "fstab_changes": [
+    "system mount point /system_root",
+    "EROFS entries only for actual payload logical partitions",
+    "remove automatic formattable/check/resize/first_stage_mount flags",
+    "keep FBE/metadata encryption options unchanged",
+    "persist ro,noload; modem ro,slotselect"
+  ],
+  "current_kernel": {
+    "version_prefix": "6.1.141",
+    "origin": "oki custom, user provided",
+    "abi_verified": false
+  },
+  "device_accessed": false,
+  "compiled": false
+}

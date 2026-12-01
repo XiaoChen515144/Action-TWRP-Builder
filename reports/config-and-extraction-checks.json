@@ -1,0 +1,41 @@
+{
+  "unit_tests": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/home/xiaochen/OnePlus Ace 5 设备树/tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "test_interpreter_no_terminator (test_parsers.Parsers.test_interpreter_no_terminator) ... ok\ntest_interpreter_nonzero_suffix (test_parsers.Parsers.test_interpreter_nonzero_suffix) ... ok\ntest_interpreter_relative (test_parsers.Parsers.test_interpreter_relative) ... ok\ntest_interpreter_zero_padding (test_parsers.Parsers.test_interpreter_zero_padding) ... ok\ntest_lz4_reject_truncated_length (test_parsers.Parsers.test_lz4_reject_truncated_length) ... ok\ntest_newc_payload (test_parsers.Parsers.test_newc_payload) ... ok\ntest_newc_reject_absolute (test_parsers.Parsers.test_newc_reject_absolute) ... ok\ntest_newc_reject_parent (test_parsers.Parsers.test_newc_reject_parent) ... ok\ntest_newc_reject_truncation (test_parsers.Parsers.test_newc_reject_truncation) ... ok\ntest_segment_outside_file (test_parsers.Parsers.test_segment_outside_file) ... ok\ntest_aera_has_graphics_and_native_crypto (test_profiles.Profiles.test_aera_has_graphics_and_native_crypto) ... ok\ntest_orangefox_has_no_aera_runtime (test_profiles.Profiles.test_orangefox_has_no_aera_runtime) ... ok\ntest_vendor_properties_do_not_override_generated_sdk (test_profiles.Profiles.test_vendor_properties_do_not_override_generated_sdk) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.667s\n\nOK\n"
+  },
+  "module_verify": {
+    "command": [
+      "python3",
+      "/home/xiaochen/OnePlus Ace 5 设备树/tools/extract_modules.py",
+      "--verify"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"action\": \"verified\",\n  \"source_sha256\": \"123c4f33c21ef425e7011cb9c89e6e48ea9ff63b9c68f7b14d8aa77e93a6bd19\",\n  \"kernel_modules\": 487,\n  \"metadata_files\": 6,\n  \"module_directory_regular_files\": 493,\n  \"recovery_requests\": 458,\n  \"unique_recovery_requests\": 457,\n  \"generated_config_and_provenance\": 3,\n  \"archived_stock_metadata_files\": 8,\n  \"symlinks\": 1,\n  \"missing_before_run\": 0,\n  \"reference_inventory_cross_checked\": false,\n  \"modules_dep_missing_paths\": [],\n  \"absent_elf_dependencies_in_original_stock_pool\": {\n    \"libarc4\": [\n      \"mac80211.ko\"\n    ],\n    \"rfkill\": [\n      \"cfg80211.ko\"\n    ]\n  },\n  \"audited_transitions_before_run\": 0,\n  \"overlay_transformations\": {\n    \"audit_file\": \"provenance/extra-modules.json\",\n    \"audit_sha256\": \"9dffb55b8785fb34bf98918ac0ae796fd33711d91071b2c607d737d843b45ed0\",\n    \"stock_metadata_backup_directory\": \"provenance/stock-modules\",\n    \"original_484_modules_remain_exact\": true,\n    \"extra_modules\": [\n      \"libarc4.ko\",\n      \"msm_kgsl.ko\",\n      \"rfkill.ko\"\n    ],\n    \"changed_installed_metadata\": [\n      \"modules.dep\"\n    ],\n    \"installed_elf_hard_dependencies_missing\": {},\n    \"installed_depmod_paths_missing\": [],\n    \"cross_module_crc_comparisons\": 82,\n    \"cross_module_crc_mismatches\": [],\n    \"validation_policy\": \"Recompute transform from pinned images; --verify requires exact final bytes and every stock backup.\"\n  },\n  \"abi_compatibility\": \"unverified\"\n}\n",
+    "stderr": ""
+  },
+  "prepare_idempotence": {
+    "command": [
+      "python3",
+      "/home/xiaochen/OnePlus Ace 5 设备树/tools/prepare_tree.py",
+      "--artifacts",
+      "/home/xiaochen/ace5-payload-analysis-20261122/artifacts",
+      "--extraction",
+      "/home/xiaochen/ace5-payload-analysis-20261122/artifacts/extraction.json",
+      "--filesystem-inventory",
+      "/home/xiaochen/ace5-payload-analysis-20261122/fs-images/inventory.json"
+    ],
+    "returncode": 0,
+    "stdout": "{\"services\": 10, \"touch_firmware_and_ueventd_files\": 10, \"logical_partitions\": 15, \"device_accessed\": false, \"compiled\": false}\n",
+    "stderr": ""
+  }
+}

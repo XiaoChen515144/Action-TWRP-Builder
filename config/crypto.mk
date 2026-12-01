@@ -1,0 +1,15 @@
+# These are firmware-file values, not fabricated anti-rollback bypass values.
+# Historical runtime props said 2026-11-01; this discrepancy remains unresolved.
+PLATFORM_VERSION := 16
+PLATFORM_VERSION_LAST_STABLE := 16
+PLATFORM_SECURITY_PATCH := 2026-08-01
+VENDOR_SECURITY_PATCH := 2026-08-01
+BOOT_SECURITY_PATCH := 2026-08-01
+
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
+BOARD_USES_QCOM_FBE_DECRYPTION := true
+BOARD_USES_METADATA_PARTITION := true
+TW_USE_FSCRYPT_POLICY := 2
+TW_INCLUDE_OMAPI := true

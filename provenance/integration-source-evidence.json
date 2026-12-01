@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-29",
+  "scope": "Local fixed-source integration evidence; no build or runtime validation",
+  "sources": [
+    {
+      "file": "android_vendor_recovery/AERA_A16.sh",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_vendor_recovery/AERA_A16.sh",
+      "sha256": "a06fea0c476027e152eb119e040b109e6e3704fb0e3601ef07586a3d24372c7e",
+      "bytes": 67886,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_vendor_recovery/0a060cf8c9d07961f3c468adb913b2997e7a390a/AERA_A16.sh",
+      "pinned_commit": "0a060cf8c9d07961f3c468adb913b2997e7a390a",
+      "excerpts": [
+        {
+          "start_line": 309,
+          "end_line": 320,
+          "text": "# Release channel. This keeps the familiar recovery build-type model while\n# allowing AERA to distinguish release maturity from project authorization.\nif [ -z \"$AERA_BUILD_TYPE\" ]; then\n   export AERA_BUILD_TYPE=Stable\nfi\ncase \"$AERA_BUILD_TYPE\" in\n   Alpha|Beta|Nightly|Stable) ;;\n   *)\n      echo \"ERROR: AERA_BUILD_TYPE must be Alpha, Beta, Nightly, or Stable.\" >&2\n      exit 1\n      ;;\nesac"
+        }
+      ]
+    },
+    {
+      "file": "android_build_make/core/Makefile",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_build_make/core/Makefile",
+      "sha256": "1a0923235b3352106978eb2256c1f9a51f78320c33ac69cff50a07b73c6c0d5d",
+      "bytes": 382916,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_build_make/ee2c190b1387f8db94c958ce0aea81773294688c/core/Makefile",
+      "pinned_commit": "ee2c190b1387f8db94c958ce0aea81773294688c",
+      "excerpts": [
+        {
+          "start_line": 146,
+          "end_line": 163,
+          "text": "$(foreach cf,$(unique_product_copy_files_pairs), \\\n    $(eval _src := $(call word-colon,1,$(cf))) \\\n    $(eval _dest := $(call word-colon,2,$(cf))) \\\n    $(call check-product-copy-files,$(cf),$(_dest)) \\\n    $(if $(filter $(unique_product_copy_files_destinations),$(_dest)), \\\n        $(eval product_copy_files_ignored += $(cf)), \\\n        $(eval _fulldest := $(call append-path,$(PRODUCT_OUT),$(_dest))) \\\n        $(if $(filter %.xml,$(_dest)),\\\n            $(eval $(call copy-xml-file-checked,$(_src),$(_fulldest))),\\\n            $(if $(and $(filter %.jar,$(_dest)),$(filter $(basename $(notdir $(_dest))),$(PRODUCT_LOADED_BY_PRIVILEGED_MODULES))),\\\n                $(eval $(call copy-and-uncompress-dexs,$(_src),$(_fulldest))), \\\n                $(if $(filter init%rc,$(notdir $(_dest)))$(filter %/etc/init/,$(dir $(_dest))),\\\n                    $(eval $(call copy-init-script-file-checked,$(_src),$(_fulldest))),\\\n                    $(if $(and $(filter true,$(check_elf_prebuilt_product_copy_files)), \\\n                               $(filter bin lib lib64,$(subst /,$(space),$(_dest)))), \\\n                        $(eval $(call copy-non-elf-file-checked,$(_src),$(_fulldest),$(check_elf_prebuilt_product_copy_files_hint))), \\\n                        $(eval $(call copy-one-file,$(_src),$(_fulldest))))))) \\\n        $(eval unique_product_copy_files_destinations += $(_dest))))"
+        },
+        {
+          "start_line": 2653,
+          "end_line": 2660,
+          "text": "ifneq ($(TARGET_RECOVERY_DEVICE_DIRS),)\nrecovery_root_private := $(strip \\\n  $(foreach d,$(TARGET_RECOVERY_DEVICE_DIRS), $(wildcard $(d)/recovery/root)))\nelse\nrecovery_root_private := $(strip $(wildcard $(TARGET_DEVICE_DIR)/recovery/root))\nendif\nifneq ($(recovery_root_private),)\nrecovery_root_deps := $(shell find $(recovery_root_private) -type f)"
+        },
+        {
+          "start_line": 2875,
+          "end_line": 2876,
+          "text": "\t$(foreach item,$(recovery_root_private), \\\n\t  cp -rf $(item) $(TARGET_RECOVERY_OUT)/;)"
+        }
+      ]
+    },
+    {
+      "file": "android_build_make/core/definitions.mk",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_build_make/core/definitions.mk",
+      "sha256": "dfccd95d558cd8e114cbc1ecc485d12a4f2dc78843fa47c0a3be3693fdd3939b",
+      "bytes": 160662,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_build_make/ee2c190b1387f8db94c958ce0aea81773294688c/core/definitions.mk",
+      "pinned_commit": "ee2c190b1387f8db94c958ce0aea81773294688c",
+      "excerpts": [
+        {
+          "start_line": 3266,
+          "end_line": 3283,
+          "text": "define copy-non-elf-file-checked\n$(eval check_non_elf_file_timestamp := \\\n    $(call intermediates-dir-for,FAKE,check-non-elf-file-timestamps)/$(2).timestamp)\n$(check_non_elf_file_timestamp): $(1) $(LLVM_READOBJ)\n\t@echo \"Check non-ELF: $$<\"\n\t$(hide) mkdir -p \"$$(dir $$@)\"\n\t$(hide) rm -f \"$$@\"\n\t$(hide) \\\n\t    if $(LLVM_READOBJ) -h \"$$<\" 2>/dev/null | grep -q \"^Format: elf\"; then \\\n\t        $(call echo-error,$(2),$(3)); \\\n\t        $(call echo-error,$(2),found ELF file: $$<); \\\n\t        false; \\\n\t    fi\n\t$(hide) touch \"$$@\"\n\n$(2): $(1) $(check_non_elf_file_timestamp)\n\t@echo \"Copy non-ELF: $$@\"\n\t$$(copy-file-to-target)"
+        }
+      ]
+    },
+    {
+      "file": "android_build_make/core/sysprop.mk",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_build_make/core/sysprop.mk",
+      "sha256": "4075d7472a6a7b49c45e74f7988d635ce784fd18f0b3e7ce4443eed3dcf9146d",
+      "bytes": 11658,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_build_make/ee2c190b1387f8db94c958ce0aea81773294688c/core/sysprop.mk",
+      "pinned_commit": "ee2c190b1387f8db94c958ce0aea81773294688c",
+      "excerpts": [
+        {
+          "start_line": 74,
+          "end_line": 85,
+          "text": "    # TODO: Remove any tag-related inconsistencies once the goals from\n    # go/arc-android-sigprop-changes have been achieved.\n    echo \"ro.$(1).build.fingerprint?=$(BUILD_FINGERPRINT_FROM_FILE)\" >> $(2);\\\n    echo \"ro.$(1).build.id?=$(BUILD_ID)\" >> $(2);\\\n    echo \"ro.$(1).build.tags?=$(BUILD_VERSION_TAGS)\" >> $(2);\\\n    echo \"ro.$(1).build.type=$(TARGET_BUILD_VARIANT)\" >> $(2);\\\n    echo \"ro.$(1).build.version.incremental=$(BUILD_NUMBER_FROM_FILE)\" >> $(2);\\\n    echo \"ro.$(1).build.version.release=$(PLATFORM_VERSION_LAST_STABLE)\" >> $(2);\\\n    echo \"ro.$(1).build.version.release_or_codename=$(PLATFORM_VERSION)\" >> $(2);\\\n    echo \"ro.$(1).build.version.sdk=$(PLATFORM_SDK_VERSION)\" >> $(2);\\\n    echo \"ro.$(1).build.version.sdk_full=$(PLATFORM_SDK_VERSION_FULL)\" >> $(2);\\\n    ';\\"
+        }
+      ]
+    },
+    {
+      "file": "android_build_make/tools/post_process_props.py",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_build_make/tools/post_process_props.py",
+      "sha256": "c572650b58630fc26998281960fa821feba7f643fcb4f4aba387608ee6a6aa23",
+      "bytes": 9187,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_build_make/ee2c190b1387f8db94c958ce0aea81773294688c/tools/post_process_props.py",
+      "pinned_commit": "ee2c190b1387f8db94c958ce0aea81773294688c",
+      "excerpts": [
+        {
+          "start_line": 97,
+          "end_line": 130,
+          "text": "def override_optional_props(prop_list, allow_dup=False):\n  \"\"\"Override a?=b with a=c, if the latter exists\n\n  Overriding is done by deleting a?=b\n  When there are a?=b and a?=c, then only the last one survives\n  When there are a=b and a=c, then it's an error.\n\n  Returns:\n    True if the override was successful\n  \"\"\"\n  success = True\n  for name in prop_list.get_all_names():\n    props = prop_list.get_props(name)\n    optional_props = [p for p in props if p.is_optional()]\n    overriding_props = [p for p in props if not p.is_optional()]\n    if len(overriding_props) > 1:\n      # duplicated props are allowed when the all have the same value\n      if all(overriding_props[0].value == p.value for p in overriding_props):\n        for p in optional_props:\n          p.delete(\"overridden by %s\" % str(overriding_props[0]))\n        continue\n      # or if dup is explicitly allowed for compat reason\n      if allow_dup:\n        # this could left one or more optional props unresolved.\n        # Convert them into non-optional because init doesn't understand ?=\n        # syntax\n        for p in optional_props:\n          p.optional = False\n        continue\n\n      success = False\n      sys.stderr.write(\"error: found duplicate sysprop assignments:\\n\")\n      for p in overriding_props:\n        sys.stderr.write(\"%s\\n\" % str(p))"
+        }
+      ]
+    },
+    {
+      "file": "android_bootable_recovery/variables.h",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_bootable_recovery/variables.h",
+      "sha256": "21ef696178b32ef305cd772617adb8c4c00cf14e49cb7b08d8c41e89c8cb08d7",
+      "bytes": 18510,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_bootable_recovery/1cabc50919d2587ba986f679f946f52963130fc1/variables.h",
+      "pinned_commit": "1cabc50919d2587ba986f679f946f52963130fc1",
+      "excerpts": [
+        {
+          "start_line": 373,
+          "end_line": 373,
+          "text": "#define TW_MODULES_MOUNTED_PROP       \"twrp.modules.loaded\"     // property for successfully mounted modules"
+        }
+      ]
+    },
+    {
+      "file": "android_bootable_recovery/kernel_module_loader.cpp",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_bootable_recovery/kernel_module_loader.cpp",
+      "sha256": "a1a575d8512118e20f94598c373d8d1a7749b54e330898fa6abcc431aa5051ab",
+      "bytes": 15909,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_bootable_recovery/1cabc50919d2587ba986f679f946f52963130fc1/kernel_module_loader.cpp",
+      "pinned_commit": "1cabc50919d2587ba986f679f946f52963130fc1",
+      "excerpts": [
+        {
+          "start_line": 419,
+          "end_line": 437,
+          "text": "exit:\n\tif (ven)\n\t\tven->UnMount(false);\n\tif (ven_dlkm)\n\t\tven_dlkm->UnMount(false, MNT_DETACH);\n\tif (sys_dlkm)\n\t\tsys_dlkm->UnMount(false, MNT_DETACH);\n\n#ifdef TW_INCLUDE_CRYPTO\n\tif (sysroot)\n\t\tsysroot->UnMount(false);\n#endif\n\n\tif (modules_loaded == 0)\n\t\tDataManager::SetValue(\"of_request_switch_control_mode\", \"1\");\n\n\tandroid::base::SetProperty(TW_MODULES_MOUNTED_PROP, \"true\");\n\n\treturn true;"
+        }
+      ]
+    },
+    {
+      "file": "android_system_core/init/init.cpp",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_system_core/init/init.cpp",
+      "sha256": "41d2d534a6faf23fa8a00e6eb32ce71996b01ab2f28719b618aab54d94d0ff63",
+      "bytes": 44536,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_system_core/245ef44aed792314f45f58421a6c5c5fb7c06909/init/init.cpp",
+      "pinned_commit": "245ef44aed792314f45f58421a6c5c5fb7c06909",
+      "excerpts": [
+        {
+          "start_line": 337,
+          "end_line": 360,
+          "text": "static void LoadBootScripts(ActionManager& action_manager, ServiceList& service_list) {\n    Parser parser = CreateParser(action_manager, service_list);\n\n    std::string bootscript = GetProperty(\"ro.boot.init_rc\", \"\");\n    if (bootscript.empty()) {\n        parser.ParseConfig(\"/system/etc/init/hw/init.rc\");\n        if (!parser.ParseConfig(\"/system/etc/init\")) {\n            late_import_paths.emplace_back(\"/system/etc/init\");\n        }\n        // late_import is available only in Q and earlier release. As we don't\n        // have system_ext in those versions, skip late_import for system_ext.\n        parser.ParseConfig(\"/system_ext/etc/init\");\n        if (!parser.ParseConfig(\"/vendor/etc/init\")) {\n            late_import_paths.emplace_back(\"/vendor/etc/init\");\n        }\n        if (!parser.ParseConfig(\"/odm/etc/init\")) {\n            late_import_paths.emplace_back(\"/odm/etc/init\");\n        }\n        if (!parser.ParseConfig(\"/product/etc/init\")) {\n            late_import_paths.emplace_back(\"/product/etc/init\");\n        }\n    } else {\n        parser.ParseConfig(bootscript);\n    }"
+        }
+      ]
+    },
+    {
+      "file": "android_bootable_recovery/etc/init.rc",
+      "local_source": "/tmp/opencode/ace5-aera-reference/android_bootable_recovery/etc/init.rc",
+      "sha256": "7a69487f1d3dc813bed1af74f1a395f85bfd15aaafead94c79718820e99490d2",
+      "bytes": 9076,
+      "source_url": "https://raw.githubusercontent.com/AERA-Recovery/android_bootable_recovery/1cabc50919d2587ba986f679f946f52963130fc1/etc/init.rc",
+      "pinned_commit": "1cabc50919d2587ba986f679f946f52963130fc1",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 6,
+          "text": "import /init.recovery.logd.rc\nimport /init.recovery.ldconfig.rc\nimport /init.recovery.mksh.rc\nimport /init.recovery.usb.rc\nimport /init.recovery.service.rc\nimport /init.recovery.${ro.hardware}.rc"
+        },
+        {
+          "start_line": 88,
+          "end_line": 94,
+          "text": "on boot\n    ifup lo\n    hostname localhost\n    domainname localdomain\n\n    class_start default\n    class_start hal"
+        }
+      ]
+    }
+  ]
+}
