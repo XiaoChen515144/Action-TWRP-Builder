@@ -1,6 +1,9 @@
+import ast
 import json
 import os
 from pathlib import Path
+import shlex
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -24,6 +27,8 @@ class Profiles(unittest.TestCase):
                 'include device/oneplus/OP5D2BL1/device-OP5D2BL1.mk\n'
                 'include device/oneplus/OP5D2BL1/BoardConfig.mk\n'
                 '$(info MODULES=$(words $(subst ",,$(TW_LOAD_VENDOR_MODULES))))\n'
+                '$(info MODULE_NAMES=$(TW_LOAD_VENDOR_MODULES))\n'
+                '$(info AERA_MODULES=$(AERA_LOAD_VENDOR_MODULES))\n'
                 '$(info COPY_FILES=$(PRODUCT_COPY_FILES))\n'
                 '$(info DEVICE_DIRS=$(TARGET_RECOVERY_DEVICE_DIRS))\n'
                 '$(info AERA_CRYPTO=$(AERA_INCLUDE_CRYPTO))\n'
@@ -94,6 +99,24 @@ class Profiles(unittest.TestCase):
         self.assertIn('vendor/etc/init/ace5-allocator.rc', values['OVERLAY_FILES'])
         self.assertIn('init.recovery.qcom.rc', values['OVERLAY_FILES'])
         self.assertEqual(values['AERA_CRYPTO'], 'true')
+
+    def test_aera_module_list_survives_compiler_flags(self):
+        values = self.parse('aera')
+        compiler = shutil.which('clang++') or shutil.which('c++')
+        self.assertIsNotNone(compiler, 'A C++ preprocessor is required for the module flag check')
+        # Pinned AERA Android.mk emits this -D flag directly; its module loader
+        # stringifies the macro with EXPAND before splitting it on spaces.
+        command = (shlex.quote(compiler)
+                   + ' -E -P -x c++ -DTW_LOAD_VENDOR_MODULES='
+                   + values['AERA_MODULES'] + ' -')
+        source = ('#define STRINGIFY_INNER(value) #value\n'
+                  '#define EXPAND(value) STRINGIFY_INNER(value)\n'
+                  'EXPAND(TW_LOAD_VENDOR_MODULES)\n')
+        result = subprocess.run(['bash', '-c', command], input=source,
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr[:2000])
+        self.assertEqual(ast.literal_eval(result.stdout.strip()).split(),
+                         values['MODULE_NAMES'].split())
 
     def test_vendor_properties_do_not_override_generated_sdk(self):
         keys = [line.split('=', 1)[0].strip() for line in (ROOT / 'vendor.prop').read_text().splitlines()
